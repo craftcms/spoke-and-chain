@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "a0605d0e1caa2d921b7973234bc6b6e6",
+    "content-hash": "b9bb973d65d5139eaf518186c82bdf53",
     "packages": [
         {
             "name": "aws/aws-crt-php",
@@ -5749,44 +5749,45 @@
         },
         {
             "name": "oberon/starfield",
-            "version": "dev-master",
+            "version": "3.0.0",
             "source": {
                 "type": "git",
-                "url": "https://github.com/craftcms/craft-starfield.git",
-                "reference": "a0eec7319f8311cea21ffdd5ce172a11927c9293"
+                "url": "https://github.com/redboer/craft-starfield.git",
+                "reference": "34483fc1e0581db66455c6f80f1899ea9549be78"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/craftcms/craft-starfield/zipball/a0eec7319f8311cea21ffdd5ce172a11927c9293",
-                "reference": "a0eec7319f8311cea21ffdd5ce172a11927c9293",
+                "url": "https://api.github.com/repos/redboer/craft-starfield/zipball/34483fc1e0581db66455c6f80f1899ea9549be78",
+                "reference": "34483fc1e0581db66455c6f80f1899ea9549be78",
                 "shasum": ""
             },
             "require": {
-                "craftcms/cms": "^5.0.0-beta.3",
+                "craftcms/cms": "^5.0.0",
                 "php": "^8.2"
             },
             "require-dev": {
+                "craftcms/phpstan": "dev-main",
                 "craftcms/rector": "dev-main"
             },
-            "default-branch": true,
             "type": "craft-plugin",
             "extra": {
                 "name": "Starfield",
                 "handle": "starfield",
-                "documentationUrl": "https://github.com/oberonamsterdam/craft-starfield"
+                "documentationUrl": "https://github.com/redboer/craft-starfield"
             },
             "autoload": {
                 "psr-4": {
-                    "oberon\\starfield\\": "src/"
+                    "redboer\\starfield\\": "src/"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
             "authors": [
                 {
-                    "name": "Oberon",
-                    "homepage": "https://www.oberon.nl/"
+                    "name": "Richard de Boer",
+                    "homepage": "https://github.com/redboer"
                 }
             ],
             "description": "This plugin adds a star rating field type to Craft CMS.",
@@ -5799,12 +5800,12 @@
                 "yii2"
             ],
             "support": {
-                "email": "contact@oberon.nl",
-                "issues": "https://github.com/oberonamsterdam/craft-starfield/issues?state=open",
-                "source": "https://github.com/oberonamsterdam/craft-starfield",
-                "docs": "https://github.com/oberonamsterdam/craft-starfield"
+                "docs": "https://github.com/redboer/craft-starfield",
+                "issues": "https://github.com/redboer/craft-starfield/issues?state=open",
+                "source": "https://github.com/redboer/craft-starfield"
             },
-            "time": "2024-02-28T15:19:10+00:00"
+            "time": "2025-10-05T20:38:15+00:00",
+            "published-time": "2025-10-24T20:20:05+00:00"
         },
         {
             "name": "opis/json-schema",
@@ -13502,8 +13503,7 @@
     "minimum-stability": "dev",
     "stability-flags": {
         "craftcms/ecs": 20,
-        "craftcms/phpstan": 20,
-        "oberon/starfield": 20
+        "craftcms/phpstan": 20
     },
     "prefer-stable": true,
     "prefer-lowest": false,

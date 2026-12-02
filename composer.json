@@ -21,25 +21,19 @@
     "php": "^8.5",
     "bref/bref": "^3",
     "craftcms/aws-s3": "^2",
-    "craftcms/yii2-dynamodb": "^2",
     "craftcms/cms": "^5.12",
     "craftcms/commerce": "^5",
     "craftcms/redactor": "^4",
     "craftcms/store-hours": "^4",
+    "craftcms/yii2-dynamodb": "^2",
     "fakerphp/faker": "^1",
     "nystudio107/craft-seomatic": "^5",
     "nystudio107/craft-twigpack": "^5",
-    "solspace/craft-freeform": "^5",
-    "oberon/starfield": "dev-master",
+    "oberon/starfield": "^3",
     "putyourlightson/craft-sprig": "^3",
+    "solspace/craft-freeform": "^5",
     "vlucas/phpdotenv": "^5"
   },
-  "repositories": [
-    {
-      "type": "vcs",
-      "url": "https://github.com/craftcms/craft-starfield"
-    }
-  ],
   "require-dev": {
     "craftcms/ecs": "dev-main",
     "craftcms/phpstan": "dev-main",
