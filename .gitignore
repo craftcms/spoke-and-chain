@@ -13,4 +13,5 @@
 !.elasticbeanstalk/*.global.yml
 
 # Cypress
-/cypress.config.js
+/cypress/screenshots
+/cypress/videos
