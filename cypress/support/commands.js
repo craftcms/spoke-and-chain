@@ -27,27 +27,34 @@ Cypress.Commands.add("cpVisit", (url, options) => {
     cy.visit('/' + Cypress.expose('CP_TRIGGER') + url, options)
 })
 
+// Craft rate-limits login requests (10 a minute from one IP by default),
+// so each session is created once and restored for later tests.
 Cypress.Commands.add("cpLogin", () => {
-    cy.env(['CP_LOGIN', 'CP_PASSWORD']).then(({CP_LOGIN, CP_PASSWORD}) => {
-        cy.cpVisit('/login')
+    cy.session('cpLogin', () => {
+        cy.env(['CP_LOGIN', 'CP_PASSWORD']).then(({CP_LOGIN, CP_PASSWORD}) => {
+            cy.cpVisit('/login')
 
-        // The login page also has a hidden username field for resetting passwords.
-        cy.get('input[name=username]:visible').type(CP_LOGIN);
-        cy.get('input[name=password]:visible').type(CP_PASSWORD, {log: false});
-        cy.contains('button', 'Sign in').click();
-        cy.location('pathname').should('not.contain', '/login')
-    })
+            // The login page also has a hidden username field for resetting passwords.
+            cy.get('input[name=username]:visible').type(CP_LOGIN);
+            cy.get('input[name=password]:visible').type(CP_PASSWORD, {log: false});
+            cy.contains('button', 'Sign in').click();
+            cy.location('pathname').should('not.contain', '/login')
+        })
+    }, {cacheAcrossSpecs: true})
 })
 
 Cypress.Commands.add("login", () => {
-    cy.env(['CP_LOGIN', 'CP_PASSWORD']).then(({CP_LOGIN, CP_PASSWORD}) => {
-        cy.visit('/account/login')
+    cy.session('login', () => {
+        cy.env(['CP_LOGIN', 'CP_PASSWORD']).then(({CP_LOGIN, CP_PASSWORD}) => {
+            cy.visit('/account/login')
 
-        cy.get('input[name=loginName]').type(CP_LOGIN);
-        cy.get('input[name=password]').type(CP_PASSWORD, {log: false});
-        cy.get('#login-form').submit();
-        cy.visit('/')
-    })
+            cy.get('input[name=loginName]').type(CP_LOGIN);
+            cy.get('input[name=password]').type(CP_PASSWORD, {log: false});
+            cy.get('#login-form').submit();
+            cy.location('pathname').should('not.contain', '/login')
+        })
+    }, {cacheAcrossSpecs: true})
+    cy.visit('/')
 })
 
 Cypress.Commands.add("runAudit", () => {

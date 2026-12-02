@@ -18,11 +18,11 @@
     "email": "support@craftcms.com"
   },
   "require": {
-    "php": "^8.2",
-    "bref/bref": "^2",
+    "php": "^8.5",
+    "bref/bref": "^3",
     "craftcms/aws-s3": "^2",
     "craftcms/yii2-dynamodb": "^2",
-    "craftcms/cms": "^5",
+    "craftcms/cms": "^5.12",
     "craftcms/commerce": "^5",
     "craftcms/redactor": "^4",
     "craftcms/store-hours": "^4",
@@ -43,6 +43,7 @@
   "require-dev": {
     "craftcms/ecs": "dev-main",
     "craftcms/phpstan": "dev-main",
+    "phpstan/phpstan": "^2",
     "yiisoft/yii2-shell": "^2.0.3"
   },
   "autoload": {
@@ -58,6 +59,9 @@
     "allow-plugins": {
       "yiisoft/yii2-composer": true,
       "craftcms/plugin-installer": true
+    },
+    "platform": {
+      "php": "8.5"
     }
   },
   "scripts": {
