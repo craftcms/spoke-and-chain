@@ -1,18 +1,22 @@
-<div id="notifications" x-data="notifications()" class="fixed left-1/2 transform -translate-x-1/2 top-0 z-40">
-  <template
-      x-on:notification.window="show($event.detail)"
-  ></template>
-  <template x-if="visible">
-    <div x-spread="effects"
+<div id="notifications" x-data="notifications()" class="fixed left-1/2 transform -translate-x-1/2 top-0 z-40"
+  role="alert"
+  x-on:notification.window="show($event.detail)"
+>
+    <div x-show="visible"
+      x-transition:enter="transition transform ease-out duration-300"
+      x-transition:enter-start="-translate-y-full"
+      x-transition:enter-end="translate-y-0"
+      x-transition:leave="transition transform ease-out duration-300"
+      x-transition:leave-start="translate-y-0"
+      x-transition:leave-end="-translate-y-full"
       class="w-full flex justify-center pt-8"
     >
-      <div role="alert"
+      <div
         class="notification rounded text-white shadow-lg px-4 py-2"
         :class="{ 'bg-red-600': type == 'error', 'bg-blue-500': type == 'notice' }"
         x-text="message"
       ></div>
     </div>
-  </template>
 </div>
 
 {% js at endBody %}

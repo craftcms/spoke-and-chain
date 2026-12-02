@@ -22,7 +22,8 @@ window.filter = function() {
         saveState: true,
         focusElement: null,
 
-        init(state, $nextTick) {
+        // Not named init(), which Alpine 3 calls on its own without arguments.
+        setup(state, $nextTick) {
             let _this = this;
             this._nt = $nextTick;
             console.log(state);

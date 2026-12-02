@@ -19,27 +19,6 @@ window.notifications = function() {
             setTimeout(function() {
                 this.visible = false;
             }.bind(this), this.duration);
-        },
-
-        effects: {
-            ['x-transition:enter']() {
-                return 'transition transform ease-out duration-300';
-            },
-            ['x-transition:enter-start']() {
-                return '-translate-y-full';
-            },
-            ['x-transition:enter-end']() {
-                return 'translate-y-0';
-            },
-            ['x-transition:leave']() {
-                return 'transition transform ease-out duration-300';
-            },
-            ['x-transition:leave-start']() {
-                return 'translate-y-0';
-            },
-            ['x-transition:leave-end']() {
-                return '-translate-y-full';
-            },
         }
     }
 };
