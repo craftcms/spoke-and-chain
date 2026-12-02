@@ -1,10 +1,13 @@
+{# Rendered by Datastar when a modal button is clicked. #}
 {% set type = type ?? null %}
-{% set data = data ?? '{}' %}
+{% set data = data ?? {} %}
 
-{{ hiddenInput('type', type, { id: 'modal-handle', class: 'modal-body' }) }}
-{{ hiddenInput('data', data, { id: 'modal-data', class: 'modal-body' }) }}
+{% patchelements %}
+  <div id="modal-body" class="h-full w-full">
+    {% if type %}
+      {% include '_includes/components/modals/' ~ type with { data: data } %}
+    {% endif %}
+  </div>
+{% endpatchelements %}
 
-{# Output child component#}
-{% if type %}
-  {% include '_includes/components/modals/' ~ type with { data: data } %}
-{% endif %}
+{% patchsignals { _modal: { loaded: true } } %}

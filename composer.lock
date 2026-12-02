@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "6ecec63bbd9cfe132e3afde10aede522",
+    "content-hash": "d4435853912a12373f45d946a337a635",
     "packages": [
         {
             "name": "aws/aws-crt-php",
@@ -7718,54 +7718,53 @@
             "published-time": "2021-10-29T13:27:19+00:00"
         },
         {
-            "name": "putyourlightson/craft-sprig",
-            "version": "3.7.3",
+            "name": "putyourlightson/craft-datastar",
+            "version": "1.0.5",
             "source": {
                 "type": "git",
-                "url": "https://github.com/putyourlightson/craft-sprig.git",
-                "reference": "8eeb8e1dee275ff52c81b0daabd9c278cafcb080"
+                "url": "https://github.com/putyourlightson/craft-datastar.git",
+                "reference": "b22cfe50487772c1e06e435d8562a4c32edd4aac"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/putyourlightson/craft-sprig/zipball/8eeb8e1dee275ff52c81b0daabd9c278cafcb080",
-                "reference": "8eeb8e1dee275ff52c81b0daabd9c278cafcb080",
+                "url": "https://api.github.com/repos/putyourlightson/craft-datastar/zipball/b22cfe50487772c1e06e435d8562a4c32edd4aac",
+                "reference": "b22cfe50487772c1e06e435d8562a4c32edd4aac",
                 "shasum": ""
             },
             "require": {
-                "craftcms/cms": "^5.0",
-                "nystudio107/craft-code-editor": "^1.0",
-                "nystudio107/craft-twig-sandbox": "^5.0.2",
+                "craftcms/cms": "^5.4",
                 "php": "^8.2",
-                "putyourlightson/craft-sprig-core": "^3.7.3"
+                "putyourlightson/craft-datastar-module": "1.0.5"
             },
             "require-dev": {
                 "craftcms/ecs": "dev-main",
-                "craftcms/phpstan": "dev-main"
+                "craftcms/phpstan": "dev-main",
+                "nystudio107/craft-autocomplete": "^1.12",
+                "phpstan/phpstan": "^2.0"
             },
             "type": "craft-plugin",
             "extra": {
-                "name": "Sprig",
-                "class": "putyourlightson\\sprig\\plugin\\Sprig",
-                "handle": "sprig",
+                "name": "Datastar",
+                "class": "putyourlightson\\datastar\\plugin\\Plugin",
+                "handle": "datastar",
                 "developer": "PutYourLightsOn",
-                "changelogUrl": "https://raw.githubusercontent.com/putyourlightson/craft-sprig/develop/CHANGELOG.md",
+                "changelogUrl": "https://raw.githubusercontent.com/putyourlightson/craft-datastar/develop/CHANGELOG.md",
                 "developerUrl": "https://putyourlightson.com/",
-                "documentationUrl": "https://putyourlightson.com/plugins/sprig"
+                "documentationUrl": "https://putyourlightson.com/plugins/datastar"
             },
             "autoload": {
                 "psr-4": {
-                    "putyourlightson\\sprig\\plugin\\": "src/"
+                    "putyourlightson\\datastar\\plugin\\": "src/"
                 }
             },
             "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "mit"
             ],
-            "description": "A reactive Twig component framework for Craft.",
+            "description": "A reactive hypermedia framework for Craft.",
             "support": {
-                "docs": "https://putyourlightson.com/plugins/sprig",
-                "issues": "https://github.com/putyourlightson/craft-sprig/issues",
-                "source": "https://github.com/putyourlightson/craft-sprig"
+                "issues": "https://github.com/putyourlightson/craft-datastar/issues",
+                "source": "https://github.com/putyourlightson/craft-datastar/tree/1.0.5"
             },
             "funding": [
                 {
@@ -7773,49 +7772,50 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-07-15T09:07:58+00:00",
-            "published-time": "2026-07-15T09:08:17+00:00"
+            "time": "2026-11-11T13:58:34+00:00",
+            "published-time": "2026-11-11T14:00:29+00:00"
         },
         {
-            "name": "putyourlightson/craft-sprig-core",
-            "version": "3.7.3",
+            "name": "putyourlightson/craft-datastar-module",
+            "version": "1.0.5",
             "source": {
                 "type": "git",
-                "url": "https://github.com/putyourlightson/craft-sprig-core.git",
-                "reference": "c107b8a094a34b78386b61412df4db6d621c33a8"
+                "url": "https://github.com/putyourlightson/craft-datastar-module.git",
+                "reference": "c8891dce88d7b0b98a876b1589d6a0485e520998"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/putyourlightson/craft-sprig-core/zipball/c107b8a094a34b78386b61412df4db6d621c33a8",
-                "reference": "c107b8a094a34b78386b61412df4db6d621c33a8",
+                "url": "https://api.github.com/repos/putyourlightson/craft-datastar-module/zipball/c8891dce88d7b0b98a876b1589d6a0485e520998",
+                "reference": "c8891dce88d7b0b98a876b1589d6a0485e520998",
                 "shasum": ""
             },
             "require": {
-                "craftcms/cms": "^5.0",
-                "php": "^8.2"
+                "craftcms/cms": "^5.4",
+                "php": "^8.2",
+                "starfederation/datastar-php": "^1.0.0"
             },
             "require-dev": {
                 "craftcms/ecs": "dev-main",
-                "craftcms/generator": "^2.1",
                 "craftcms/phpstan": "dev-main",
-                "putyourlightson/craft-sprig": "^3.0",
-                "vlucas/phpdotenv": "^5.4.1"
+                "markhuot/craft-pest-core": "^2.0.4",
+                "nystudio107/craft-autocomplete": "^1.12",
+                "phpstan/phpstan": "^2.0"
             },
             "type": "yii-module",
             "autoload": {
                 "psr-4": {
-                    "putyourlightson\\sprig\\": "src/"
+                    "putyourlightson\\datastar\\": "src/"
                 }
             },
             "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "mit"
             ],
-            "description": "A reactive Twig component framework for Craft.",
+            "description": "A template-driven, reactive hypermedia framework for Craft.",
             "support": {
-                "docs": "https://github.com/putyourlightson/craft-sprig-core",
-                "issues": "https://github.com/putyourlightson/craft-sprig-core/issues",
-                "source": "https://github.com/putyourlightson/craft-sprig-core"
+                "docs": "https://github.com/putyourlightson/craft-datastar-module",
+                "issues": "https://github.com/putyourlightson/craft-datastar-module/issues",
+                "source": "https://github.com/putyourlightson/craft-datastar-module"
             },
             "funding": [
                 {
@@ -7823,8 +7823,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-07-15T09:03:56+00:00",
-            "published-time": "2026-07-15T09:04:18+00:00"
+            "time": "2026-11-11T13:55:50+00:00",
+            "published-time": "2026-11-11T13:56:22+00:00"
         },
         {
             "name": "ralouphie/getallheaders",
@@ -8459,6 +8459,54 @@
             ],
             "time": "2026-09-12T19:02:49+00:00",
             "published-time": "2026-09-12T19:03:18+00:00"
+        },
+        {
+            "name": "starfederation/datastar-php",
+            "version": "1.0.3",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/starfederation/datastar-php.git",
+                "reference": "20836fa220729c4f032e179e9d6cec418718dec3"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/starfederation/datastar-php/zipball/20836fa220729c4f032e179e9d6cec418718dec3",
+                "reference": "20836fa220729c4f032e179e9d6cec418718dec3",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.1"
+            },
+            "require-dev": {
+                "craftcms/ecs": "dev-main",
+                "craftcms/phpstan": "dev-main",
+                "pestphp/pest": "^3.5"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "starfederation\\datastar\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "mit"
+            ],
+            "authors": [
+                {
+                    "name": "Ben Croker",
+                    "homepage": "https://putyourlightson.com/",
+                    "role": "Author"
+                }
+            ],
+            "description": "A PHP SDK for working with Datastar.",
+            "support": {
+                "docs": "https://github.com/starfederation/datastar-php",
+                "issues": "https://github.com/starfederation/datastar-php/issues",
+                "source": "https://github.com/starfederation/datastar-php"
+            },
+            "time": "2026-10-10T12:10:41+00:00",
+            "published-time": "2026-10-10T12:11:03+00:00"
         },
         {
             "name": "stripe/stripe-php",

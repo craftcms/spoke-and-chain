@@ -1,7 +1,40 @@
-<!-- Template: {{ _self }}.twig -->
-<input type="hidden" name="currentPushUrl" value="{{ pushUrl }}">
-<input type="hidden" name="saveState" x-model="saveState">
+{# Rendered on the /bikes pages, and by Datastar with the `filter` signals when a filter changes. #}
+{% set state = signals.filter ?? state %}
+{% set filter = create({
+  class: 'modules\\ProductFilter',
+  type: state.type ?? '',
+  colors: state.colors ?? [],
+  materials: state.materials ?? [],
+  sort: state.sort ?? '',
+  minPrice: state.minPrice ?? '',
+  maxPrice: state.maxPrice ?? '',
+}) %}
 
+{% if pushState ?? false %}
+  {% executescript %}
+    if (window.location != '{{ filter.pushUrl|e('js') }}') {
+      history.pushState({ filter: JSON.parse('{{ state|json_encode|e('js') }}') }, '', '{{ filter.pushUrl|e('js') }}');
+    }
+  {% endexecutescript %}
+{% endif %}
+
+{% set type = filter.type %}
+{% set colors = filter.colors %}
+{% set materials = filter.materials %}
+{% set sort = filter.sort %}
+{% set minPrice = filter.minPrice %}
+{% set maxPrice = filter.maxPrice %}
+{% set types = filter.types %}
+{% set colorFilters = filter.colorFilters %}
+{% set materialFilters = filter.materialFilters %}
+{% set filterUrlsByType = filter.filterUrlsByType %}
+{% set sortOptions = filter.sortOptions %}
+{% set filterCount = filter.filterCount %}
+{% set products = filter.products %}
+{% set productCount = filter.productCount %}
+
+<!-- Template: {{ _self }}.twig -->
+<div id="filter">
 <div class="bg-gray-100">
   <div class="md:container md:py-8">
     <div class="md:flex">
@@ -9,18 +42,18 @@
         <h2 class="sr-only">{{ 'Filters'|t }}</h2>
 
         <button class="-ml-4 px-4 py-2 inline-flex items-center md:hidden"
-          x-on:click="showFilters = !showFilters"
+          data-on:click="$_showFilters = !$_showFilters"
         >
           <svg class="toggle-open block h-5 w-5 mr-2"
-            :class="{'hidden': showFilters}"
+            data-class="{'hidden': $_showFilters}"
             xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"
             fill="currentColor"
           >
             <path d="M5 4a1 1 0 00-2 0v7.268a2 2 0 000 3.464V16a1 1 0 102 0v-1.268a2 2 0 000-3.464V4zM11 4a1 1 0 10-2 0v1.268a2 2 0 000 3.464V16a1 1 0 102 0V8.732a2 2 0 000-3.464V4zM16 3a1 1 0 011 1v7.268a2 2 0 010 3.464V16a1 1 0 11-2 0v-1.268a2 2 0 010-3.464V4a1 1 0 011-1z"/>
           </svg>
 
-          <svg class="toggle-close h-5 w-5 mr-2"
-               :class="{'hidden': !showFilters}"
+          <svg class="toggle-close h-5 w-5 mr-2 hidden"
+               data-class="{'hidden': !$_showFilters}"
                xmlns="http://www.w3.org/2000/svg" fill="none"
                viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round"
@@ -31,7 +64,7 @@
           {{ 'Filters'|t }}{{ filterCount ? " (#{filterCount})" : '' }}
         </button>
 
-        <div class="mt-4 md:mt-0" :class="{'hidden md:block': !showFilters}">
+        <div class="mt-4 md:mt-0 hidden md:block" data-class="{'hidden md:block': !$_showFilters}">
           {% include '_includes/components/filters/bike' with {
             heading: 'Bike Types'|t,
             types: types,
@@ -66,8 +99,8 @@
               <label for="minPrice" class="sr-only">{{ 'Minimum Price'|t }}</label>
               {{ input('text', 'minPrice', minPrice, {
                 'id': 'minPrice',
-                'x-model': 'minPrice',
-                'x-on:keyup.debounce.400': "if ($event.key !== 'Tab' && $event.keyCode !== 9 && (isFinite($event.key) || ($event.keyCode == 8 || $event.keyCode == 46))) { htmx.trigger($event.target, 'refresh'); }",
+                'data-bind': 'filter.minPrice',
+                'data-on:keyup__debounce.400ms': "(evt.key !== 'Tab' && evt.keyCode !== 9 && (isFinite(evt.key) || evt.keyCode == 8 || evt.keyCode == 46)) && el.dispatchEvent(new Event('refresh', { bubbles: true }))",
                 'aria-controls': 'products-list',
               }) }}
             </div>
@@ -78,8 +111,8 @@
               <label for="maxPrice" class="sr-only">{{ 'Maximum Price'|t }}</label>
               {{ input('text', 'maxPrice', maxPrice, {
                 'id': 'maxPrice',
-                'x-model': 'maxPrice',
-                'x-on:keyup.debounce.400': "if ($event.key !== 'Tab' && $event.keyCode !== 9 && (isFinite($event.key) || ($event.keyCode == 8 || $event.keyCode == 46))) { htmx.trigger($event.target, 'refresh'); }",
+                'data-bind': 'filter.maxPrice',
+                'data-on:keyup__debounce.400ms': "(evt.key !== 'Tab' && evt.keyCode !== 9 && (isFinite(evt.key) || evt.keyCode == 8 || evt.keyCode == 46)) && el.dispatchEvent(new Event('refresh', { bubbles: true }))",
                 'aria-controls': 'products-list',
               }) }}
             </div>
@@ -95,8 +128,8 @@
             options: sortOptions,
             name: 'sort',
             attributes: {
-              'x-on:change': 'focusElement = "sort"; refresh()',
-              'x-model': 'sort',
+              'data-bind': 'filter.sort',
+              'data-on:change': "$filter.sort = el.value; el.dispatchEvent(new Event('refresh', { bubbles: true }))",
               'aria-controls': 'products-list',
             }
           } %}
@@ -104,7 +137,7 @@
           {% if type or colors|length or materials|length or sort or minPrice or maxPrice %}
             <hr class="my-6">
             <div>
-              <button class="button button--small w-full" x-on:click="clear()" aria-controls="products-list">
+              <button class="button button--small w-full" data-on:click="$filter = { type: '', colors: [], materials: [], sort: '', minPrice: '', maxPrice: '' }; el.dispatchEvent(new Event('refresh', { bubbles: true }))" aria-controls="products-list">
                 <div class="flex items-center">
                   {{ svg('@webroot/assets/icons/cross.svg')|attr({ class: 'w-5 h-5 fill-current block' }) }}
                   <span>{{ 'Clear filters'|t }}</span>
@@ -145,27 +178,4 @@
     </div>
   </div>
 </div>
-
-<script>
-  var currentState = {
-    sort: '{{ sort }}',
-    colors: {{ colors|json_encode|raw }},
-    materials: {{ materials|json_encode|raw }},
-    type: '{{ type }}',
-    minPrice: '{{ minPrice }}',
-    maxPrice: '{{ maxPrice }}',
-  };
-
-  console.log(currentState);
-
-  {% if saveState and saveState != 'false' %}
-  window.dispatchEvent(new CustomEvent('saveFilterState', {
-    detail: currentState
-  }))
-  {% endif %}
-
-  // Push state URL
-  if (window.location != '{{ pushUrl }}') {
-    history.pushState(window.currentState, '', '{{ pushUrl|raw }}')
-  }
-</script>
+</div>

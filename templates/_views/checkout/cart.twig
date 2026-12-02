@@ -27,12 +27,10 @@
   {# Cart #}
   <div class="container flex justify-center">
     <div class="{% if cart.lineItems|length %}border-t border-gray-300 {% endif %}w-full max-w-5xl relative">
-      {{ sprig('_includes/components/forms/cart', {
+      {% include '_includes/components/forms/cart' with {
         entryId: entry.id
-      }, {
-        id: 'cart-sprig',
-      }) }}
-      <div id="cart-indicator" class="spinner-overlay">
+      } only %}
+      <div id="cart-indicator" class="spinner-overlay" data-class="{ 'spinner-overlay--show': $_cartLoading }">
         {% include '_includes/components/spinner' %}
       </div>
     </div>

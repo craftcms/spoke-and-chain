@@ -22,8 +22,8 @@
   <div class="container py-12">
     <div class="container flex justify-center">
       <div class="w-full max-w-2xl">
-        <form id="checkout-address" method="post" x-data="{
-          shippingAddress: {{ currentUser and addresses|length and cart.shippingAddressId ? cart.shippingAddressId : 'null' }},
+        <form id="checkout-address" method="post" data-signals="{
+          _shippingAddress: {{ currentUser and addresses|length and cart.shippingAddressId ? cart.shippingAddressId : 'null' }},
         }">
           {{ csrfInput() }}
           {{ actionInput('commerce/cart/update-cart') }}
@@ -40,17 +40,13 @@
           <div class="space-y-6">
             <div class="space-y-2 relative">
               {% if currentUser and addresses|length %}
-                {{ sprig('_includes/components/address/list', {
-                    showDelete: false,
-                    model: 'shippingAddress',
-                    radio: 'shippingAddressId',
-                  }, {
-                    id: 'shipping-address-list',
-                    class: 'address-list',
-                    's-include': '#shipping-address-list',
-                    's-indicator': '#shipping-address-list-indicator'
-                }) }}
-                <div id="shipping-address-list-indicator" class="spinner-overlay">
+                {% include '_includes/components/address/list' with {
+                  id: 'shipping-address-list',
+                  showDelete: false,
+                  model: 'shippingAddress',
+                  radio: 'shippingAddressId',
+                } only %}
+                <div id="shipping-address-list-indicator" class="spinner-overlay" data-class="{ 'spinner-overlay--show': $_shippingAddressListLoading }">
                   {% include '_includes/components/spinner' %}
                 </div>
               {% else %}
@@ -67,37 +63,33 @@
             {# Fallback default for `billingAddressSameAsShipping` #}
             {{ hiddenInput('billingAddressSameAsShipping', 0) }}
 
-            <div x-data="{
-              billingSameAsShipping: {{ billingAddressSameAsShipping ? 'true' : 'false' }},
-              billingAddress: '{{ currentUser and addresses|length and cart.billingAddressId ? cart.billingAddressId : '' }}'
+            <div data-signals="{
+              _billingSameAsShipping: {{ billingAddressSameAsShipping ? 'true' : 'false' }},
+              _billingAddress: '{{ currentUser and addresses|length and cart.billingAddressId ? cart.billingAddressId : '' }}'
             }">
               <div class="flex items-center">
                 {{ input('checkbox', 'billingAddressSameAsShipping', null, {
                   id: 'billingSameAsShipping',
                   class: 'checkbox',
-                  'x-model': 'billingSameAsShipping',
-                  ':checked': 'billingSameAsShipping',
+                  checked: billingAddressSameAsShipping,
+                  'data-bind': '_billingSameAsShipping',
                 }) }}
                 <label class="ml-2" for="billingSameAsShipping">{{ 'Use address for billing'|t }}</label>
               </div>
 
-              <div class="mt-4" :class="{ hidden: billingSameAsShipping }">
+              <div class="mt-4{{ billingAddressSameAsShipping ? ' hidden' }}" data-class="{ hidden: $_billingSameAsShipping }">
                 <div>
                   <h2 class="text-2xl mb-4">{{ 'Billing Address'|t }}</h2>
                 </div>
                 <div class="space-y-2 relative">
                   {% if currentUser and addresses|length %}
-                    {{ sprig('_includes/components/address/list', {
+                    {% include '_includes/components/address/list' with {
+                      id: 'billing-address-list',
                       showDelete: false,
                       model: 'billingAddress',
                       radio: 'billingAddressId',
-                    }, {
-                      id: 'billing-address-list',
-                      class: 'address-list',
-                      's-include': '#billing-address-list',
-                      's-indicator': '#billing-address-list-indicator',
-                    }) }}
-                    <div id="billing-address-list-indicator" class="spinner-overlay">
+                    } only %}
+                    <div id="billing-address-list-indicator" class="spinner-overlay" data-class="{ 'spinner-overlay--show': $_billingAddressListLoading }">
                       {% include '_includes/components/spinner' %}
                     </div>
                   {% else %}

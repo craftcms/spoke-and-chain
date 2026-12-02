@@ -1,13 +1,27 @@
+{# Datastar submits the form back to this template. #}
+{% if submitted ?? false %}
+  {% set response = datastar.runAction('commerce/cart/update-cart') %}
+  {# Morphing keeps the coupon toggle's state, so reset it the way a fresh render would #}
+  {% patchsignals { _showCoupon: craft.commerce.carts.cart.getErrors('couponCode')|length > 0 } %}
+  {% if response.isSuccessful %}
+    {% executescript %}
+      addNotification('notice', '{{ response.data.message|e('js') }}');
+    {% endexecutescript %}
+  {% endif %}
+{% endif %}
+
 {# Variables #}
 {% set entry = craft.entries({ id: entryId }).one() %}
 {% set checkoutPage = craft.entries({ section: 'checkout', type: 'checkout' }).one() %}
 {% set cart = cart is not defined ? craft.commerce.carts.getCart() : cart %}
 
 <!-- Template: {{ _self }}.twig -->
+<div id="cart-wrapper">
 {% if cart.lineItems|length %}
-  <form id="cart" sprig s-method="post" s-action="commerce/cart/update-cart"
-        s-trigger="submit, change delay:0.5s from:.qty, updateForm from:.qty"
-        s-indicator="#cart-indicator">
+  <form id="cart"
+        data-on:submit="{{ datastar.post(_self, { entryId: entryId, submitted: true }, { contentType: 'form' }) }}"
+        data-on:change__debounce.500ms="evt.target.matches('.qty') && el.requestSubmit()"
+        data-indicator="_cartLoading">
 
     {% for lineItem in cart.lineItems %}
       {% include '_includes/components/order/lineItem' with {
@@ -36,13 +50,4 @@
     </div>
   </form>
 {% endif %}
-
-<script>
-    // Refresh other components
-    {% if success is defined and success and flashes is defined and flashes|length %}
-      {% set notice = flashes.notice ?? null %}
-      {% if notice %}
-        addNotification('notice', '{{ notice|e('js') }}');
-      {% endif %}
-    {% endif %}
-</script>
+</div>

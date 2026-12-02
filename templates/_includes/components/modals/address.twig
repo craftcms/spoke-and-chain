@@ -4,15 +4,31 @@
   {% set address = data.id and data.id == 'new' ? create('craft\\elements\\Address') : data.id ? collect(currentUser.getAddresses()).firstWhere('id', data.id) : null %}
 {% endif %}
 
+{# Datastar submits the form back to this template. #}
+{% if submitted ?? false %}
+  {% set response = datastar.runAction(data.action ?? 'users/save-address') %}
+  {% if response.isSuccessful %}
+    {% executescript %}
+      // Refresh other components
+      document.querySelectorAll('.address-list').forEach(function(list) {
+        list.dispatchEvent(new CustomEvent('refresh'));
+      });
+
+      closeModal();
+      addNotification('notice', '{{ data and data.id == 'new' ? 'Address added'|t : 'Address updated'|t }}');
+    {% endexecutescript %}
+  {% elseif address %}
+    {% do address.setAttributes(craft.app.request.bodyParams, false) %}
+    {% do address.addErrors(response.data.errors ?? {}) %}
+  {% endif %}
+{% endif %}
+
 <!-- Template: {{ _self }}.twig -->
 <form
-  sprig
+  id="address-form"
   class="h-full w-full overflow-auto flex flex-col relative"
-  s-method="{{ data is not defined or data.method is not defined ? 'post' : data.method }}"
-  s-action="{{ data is not defined or data.action is not defined ? 'post' : data.action }}"
-  s-vals='{{ {data: data, type: type}|json_encode|raw }}'
-  x-data="{ submitting: false }"
-  x-on:submit="submitting = true"
+  data-on:submit="{{ datastar.post(_self, { data: data, submitted: true }, { contentType: 'form' }) }}"
+  data-indicator="_submitting"
 >
 
   {% set body %}
@@ -44,20 +60,7 @@
     closeButtonText: 'Cancel'|t
   } %}
 
-  <div class="spinner-overlay" :class="{ 'spinner-overlay--show': submitting }">
+  <div class="spinner-overlay" data-class="{ 'spinner-overlay--show': $_submitting }">
     {% include '_includes/components/spinner' %}
   </div>
 </form>
-
-<script>
-  // Refresh other components
-  {% if success is defined and success %}
-    var addressLists = htmx.findAll('.address-list');
-    addressLists.forEach(function(list) {
-        htmx.trigger(list, 'refresh');
-    });
-
-    closeModal();
-    addNotification('notice', '{{ data and data.id == 'new' ? 'Address added'|t : 'Address updated'|t }}');
-  {% endif %}
-</script>

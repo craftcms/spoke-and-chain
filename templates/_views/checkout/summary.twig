@@ -25,7 +25,7 @@
 
   <form id="checkout-payment"
         method="post"
-        x-data="{ id: {{ paymentSourceId ?: 'false' }}, type: '{{ paymentSourceId ? 'source' : 'gateway' }}' }"
+        data-signals="{ _paymentSourceId: '{{ paymentSourceId }}' }"
   >
     {{ csrfInput() }}
     {{ actionInput('commerce/payments/pay') }}
@@ -100,19 +100,15 @@
           <div class="w-full lg:w-4/5">
             {% if currentUser %}
               {% if paymentSources|length %}
-                {{ sprig('_includes/components/payment/sourcesList', {
+                {% include '_includes/components/payment/sourcesList' with {
                   radio: true,
                   account: false
-                }, {
-                  id: 'payment-sources-list',
-                  's-include': '#payment-sources-list',
-                  's-indicator': '#payment-sources-indicator',
-                }) }}
+                } only %}
                 <div class="pt-2">
                   <div class="option-select">
                     {{ input('radio', 'paymentSourceId', '', {
                       id: 'payment-source-new',
-                      'x-model': 'id'
+                      'data-bind': '_paymentSourceId'
                     }) }}
 
                     <label for="payment-source-new">
@@ -120,16 +116,15 @@
                     </label>
                   </div>
 
-                  <template x-if="id == false">
-                    <div>
+                  {# Disabled while hidden, so a saved card payment doesn't submit the new card fields #}
+                  <fieldset data-show="$_paymentSourceId === ''" data-attr:disabled="$_paymentSourceId !== ''" style="display: none" disabled>
                       {% namespace cart.gateway.handle|commercePaymentFormNamespace %}
                         {% include '_includes/components/forms/creditCard' with {
                           paymentForm: paymentForm,
                           allowSave: true
                         } %}
                       {% endnamespace %}
-                    </div>
-                  </template>
+                  </fieldset>
                 </div>
               {% else %}
                 <div>

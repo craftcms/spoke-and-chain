@@ -30,16 +30,16 @@
 
   {% if plans|length %}
     <div class="container py-16 relative">
-      {{ sprig('_includes/components/services/plans', { show: 'true' } ,{ id: 'services-plans' }) }}
-      <div id="plans-indicator" class="spinner-overlay">
+      {% include '_includes/components/services/plans' with { show: true } only %}
+      <div id="plans-indicator" class="spinner-overlay" data-class="{ 'spinner-overlay--show': $_plansLoading }">
         {% include '_includes/components/spinner' %}
       </div>
     </div>
   {% endif %}
 
   <div class="relative">
-    {{ sprig('_includes/components/subscriptions/history', {}, { id: 'subscription-history', 's-indicator': '#subscription-history-indicator' }) }}
-    <div id="subscription-history-indicator" class="spinner-overlay">
+    {% include '_includes/components/subscriptions/history' only %}
+    <div id="subscription-history-indicator" class="spinner-overlay" data-class="{ 'spinner-overlay--show': $_subscriptionHistoryLoading }">
       {% include '_includes/components/spinner' %}
     </div>
   </div>

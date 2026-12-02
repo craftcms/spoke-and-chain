@@ -1,38 +1,29 @@
 {# Modal #}
-<div id="modal" tabindex="-1" x-data="modal()" class="relative z-30" x-init="setup($nextTick)" x-on:keydown.escape="handleEscape()"
-  x-on:openmodal.window="openModal($event.detail)"
-  x-on:closemodal.window="closeModal()"
+<div id="modal" tabindex="-1" class="relative z-30"
+  data-signals="{_modal: {show: false, showWrapper: false, type: 'centered', loaded: false}}"
+  data-on:keydown="evt.key == 'Escape' && $_modal.show && closeModal()"
+  data-on:keydown__document="$_modal.show && $_modal.loaded && trapModalFocus(evt)"
+  data-on:openmodal__window="$_modal.show = true; $_modal.showWrapper = true; $_modal.type = evt.detail; el.focus({ preventScroll: true })"
+  data-on:closemodal__window="$_modal.show = false; $_modal.loaded = false; setTimeout(() => $_modal.showWrapper = false, 500); restoreModalFocus()"
 >
 
   <div
-    class="modal fixed inset-0 flex items-center justify-center"
-    :class="{ 'modal-centered': modalType == 'centered', 'modal-slideout': modalType == 'slideout', 'hidden': !showWrapper }"
+    class="modal fixed inset-0 flex items-center justify-center hidden"
+    data-class="{ 'modal-centered': $_modal.type == 'centered', 'modal-slideout': $_modal.type == 'slideout', 'hidden': !$_modal.showWrapper }"
   >
     <div
-        x-show="show"
-        x-transition:enter="transition ease-out duration-300"
-        x-transition:enter-start="opacity-0"
-        x-transition:enter-end="opacity-100"
-        x-transition:leave="transition ease-out duration-300"
-        x-transition:leave-start="opacity-100"
-        x-transition:leave-end="opacity-0"
-        class="modal-overlay absolute w-full h-full bg-black/25 top-0 left-0 cursor-pointer"
-        @click="closeModal()">
+        class="modal-overlay absolute w-full h-full bg-black/25 top-0 left-0 cursor-pointer transition ease-out duration-300 starting:opacity-0"
+        data-class="{ 'opacity-0': !$_modal.show }"
+        data-on:click="closeModal()">
     </div>
-    <div class="modal-container absolute w-full max-w-screen-sm bg-white shadow-l transition transform duration-300 translate-x-0" :class="{ 'translate-x-full': !show  }">
-      <template x-if="show && !contentLoaded">
-        <div class="relative w-full h-full">
-          <div class="spinner-overlay spinner-overlay--show">
-            {% include '_includes/components/spinner' %}
-          </div>
+    <div class="modal-container absolute w-full max-w-screen-sm bg-white shadow-l transition transform duration-300 translate-x-0 translate-x-full" data-class="{ 'translate-x-full': !$_modal.show }">
+      <div class="relative w-full h-full" style="display: none" data-show="$_modal.show && !$_modal.loaded">
+        <div class="spinner-overlay spinner-overlay--show">
+          {% include '_includes/components/spinner' %}
         </div>
-      </template>
-      <div class="h-full" :class="{ 'hidden': !contentLoaded }">
-        {{ sprig('_includes/components/modals/_body', {}, {
-          id: 'modal-body',
-          class: 'h-full w-full',
-          's-include': '#modal-body .modal-body'
-        }) }}
+      </div>
+      <div class="h-full hidden" data-class="{ 'hidden': !$_modal.loaded }">
+        <div id="modal-body" class="h-full w-full"></div>
       </div>
     </div>
   </div>

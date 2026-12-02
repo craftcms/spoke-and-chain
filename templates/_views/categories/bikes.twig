@@ -3,12 +3,15 @@
 
 {% set type = entry is defined ? '' : category.slug %}
 {% set colorsQuery = craft.app.request.getQueryParam('colors', '') %}
-{% set colorsArray = colorsQuery ? colorsQuery|split('|')|map(c => c|e('js')) : [] %}
 {% set materialsQuery = craft.app.request.getQueryParam('materials', '') %}
-{% set materialsQuery = materialsQuery ? materialsQuery|split('|')|map(m => m|e) : [] %}
-{% set sort = craft.app.request.getQueryParam('sort', '')|e('js') %}
-{% set minPrice = craft.app.request.getQueryParam('minPrice', '')|e('js') %}
-{% set maxPrice = craft.app.request.getQueryParam('maxPrice', '')|e('js') %}
+{% set filterState = {
+  type: type,
+  colors: colorsQuery ? colorsQuery|split('|') : [],
+  materials: materialsQuery ? materialsQuery|split('|') : [],
+  sort: craft.app.request.getQueryParam('sort', ''),
+  minPrice: craft.app.request.getQueryParam('minPrice', ''),
+  maxPrice: craft.app.request.getQueryParam('maxPrice', ''),
+} %}
 
 {% block content %}
   {% set mainImage = null %}
@@ -26,25 +29,16 @@
       short: true,
     } only %}
   </div>
-  <div x-data="filter()" x-init='setup({ type: "{{ type }}", colors: {{ colorsArray|json_encode|raw }}, materials: {{ materialsQuery|json_encode|raw }}, sort: "{{ sort }}", minPrice: "{{ minPrice }}", maxPrice: "{{ maxPrice }}"}, $nextTick)'
-      class="relative"
+  {# Filters dispatch `refresh` after changing the `filter` signals, and history entries keep the signals they had. #}
+  <div class="relative"
+      data-signals="{{ { filter: filterState, _showFilters: false }|json_encode }}"
+      data-init="history.replaceState({ filter: {{ filterState|json_encode }} }, '')"
+      data-on:refresh="$_showFilters = false; {{ datastar.get('_includes/components/filters/filter', { pushState: true }) }}"
+      data-on:popstate__window="if (evt.state && evt.state.filter) { $filter = evt.state.filter; {{ datastar.get('_includes/components/filters/filter') }} }"
+      data-indicator="_filterLoading"
   >
-    {{ sprig('ProductFilter',
-      {
-        type: type,
-        colors: colorsQuery,
-        materials: materialsQuery,
-        sort: sort,
-        minPrice: minPrice,
-        maxPrice: maxPrice,
-      },
-      {
-        id: 'filter',
-        's-trigger': 'refresh, change from:.filter',
-        's-indicator': '#filter-indicator',
-      }
-    ) }}
-    <div id="filter-indicator" class="spinner-overlay">
+    {% include '_includes/components/filters/filter' with { state: filterState } only %}
+    <div id="filter-indicator" class="spinner-overlay" data-class="{ 'spinner-overlay--show': $_filterLoading }">
       {% include '_includes/components/spinner' %}
     </div>
   </div>

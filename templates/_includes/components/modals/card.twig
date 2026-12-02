@@ -2,16 +2,25 @@
 {% set gateways = craft.commerce.gateways.allCustomerEnabledGateways %}
 {% set gateway = gateways|length ? gateways|first : null %}
 
+{# Datastar submits the form back to this template. #}
+{% if submitted ?? false %}
+  {% set response = datastar.runAction('commerce/payment-sources/add') %}
+  {% if response.isSuccessful %}
+    {% executescript %}
+      // Refresh other components
+      document.querySelector('#payment-sources-list').dispatchEvent(new CustomEvent('refresh'));
+      closeModal();
+      addNotification('notice', '{{ 'Card added'|t }}');
+    {% endexecutescript %}
+  {% endif %}
+{% endif %}
+
 <!-- Template: {{ _self }}.twig -->
 <form
-  sprig
   id="fields-{{ gateway.id }}"
   class="h-full w-full overflow-auto flex flex-col relative"
-  s-method="post"
-  s-action="commerce/payment-sources/add"
-  s-indicator="#payment-sources-indicator"
-  x-data="{ submitting: false }"
-  x-on:submit="submitting = true"
+  data-on:submit="{{ datastar.post(_self, { submitted: true }, { contentType: 'form' }) }}"
+  data-indicator="_submitting"
 >
 
   {% set body %}
@@ -45,16 +54,7 @@
     closeButtonText: 'Cancel'|t
   } %}
 
-  <div class="spinner-overlay" :class="{ 'spinner-overlay--show': submitting }">
+  <div class="spinner-overlay" data-class="{ 'spinner-overlay--show': $_submitting }">
     {% include '_includes/components/spinner' %}
   </div>
 </form>
-
-<script>
-  // Refresh other components
-  {% if success is defined and success %}
-    htmx.trigger(htmx.find('#payment-sources-list'), 'refresh');
-    closeModal();
-    addNotification('notice', '{{ 'Card added'|t }}');
-  {% endif %}
-</script>

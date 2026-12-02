@@ -23,14 +23,13 @@ Spoke & Chain shows core Craft CMS features and a fully-configured Craft Commerc
 - [Craft Commerce 5](https://craftcms.com/docs/commerce/5.x/)
 - MySQL 8.4
 - PHP 8.5, built on the [Yii 2 framework](https://www.yiiframework.com/)
-- Native Twig templates with reactive [Sprig](https://plugins.craftcms.com/sprig) components
+- Native Twig templates made reactive with [Datastar](https://plugins.craftcms.com/datastar)
 - [Node.js](https://nodejs.org/en/) 24 and [npm](https://www.npmjs.com/), managing and building front end resources
 
 ### Front End Dependencies
 
 - [webpack](https://webpack.js.org)
 - [Tailwind CSS](https://tailwindcss.com)
-- [Alpine.js](https://alpinejs.dev)
 - [Cypress](https://www.cypress.io)
 
 ## Local Development

@@ -9,13 +9,12 @@
 
 {% if form %}
   {% set formOutput %}
-    {{ sprig('_includes/components/forms/contact',
-      {
+    <div {{ attr(attrs) }}>
+      {% include '_includes/components/forms/contact' with {
         formId: form.id,
         heading: block and block.heading is defined ? block.heading : false,
-      },
-      attrs
-    ) }}
+      } only %}
+    </div>
   {% endset %}
 
   {% if container %}

@@ -1,135 +1,42 @@
-window.modal = function() {
-    return {
-        bodyId: 'modal-body',
-        contentLoaded: false,
-        focusableElements: [],
-        modalType: 'centered', // modal type 'centered' or 'slideout'
-        show: false,
-        showWrapper: false,
-        _nt: null,
-        _focusableElementSelector: 'button, [href], input:not([type="hidden"]), select, textarea, [tabindex]:not([tabindex="-1"])',
+const focusableSelector = 'button, [href], input:not([type="hidden"]), select, textarea, [tabindex]:not([tabindex="-1"])';
 
-        // Not named init(), which Alpine 3 calls on its own without arguments.
-        setup: function($nextTick) {
-            var _this = this;
-            this._nt = $nextTick;
-
-            htmx.on('htmx:beforeSwap', function(event) {
-                if (event.detail.target.getAttribute('id') == this.bodyId) {
-                    this.contentLoaded = false;
-                    this.focusableElements = [];
-                }
-            }.bind(this));
-
-            htmx.on('htmx:afterSwap', function(event) {
-                if (event.detail.target.getAttribute('id') == this.bodyId) {
-                    this.contentLoaded = true;
-                    this.refreshFocusableElements();
-                }
-            }.bind(this));
-
-            var dc = document;
-            document.addEventListener('keydown', function(e) {
-                var isTabPressed = e.key === 'Tab' || e.keyCode === 9;
-
-                if (!isTabPressed || !_this.show || !_this.contentLoaded) {
-                    return;
-                }
-
-                var ffe = _this.getFirstFocusableElement();
-                var lfe = _this.getLastFocusableElement();
-
-                if (e.shiftKey) {
-                    if (document.activeElement === ffe && lfe) {
-                        lfe.focus();
-                        e.preventDefault();
-                    }
-                } else {
-                    if (document.activeElement === lfe && ffe) {
-                        ffe.focus();
-                        e.preventDefault();
-                    }
-                }
-            });
-        },
-
-        openModal: function(type = 'slideout') {
-            this.show = true
-            this.showWrapper = true
-
-            this.modalType = type
-
-            this._nt(() => {
-                document.querySelector('#modal').focus({ preventScroll: true });
-            })
-        },
-
-        closeModal: function($nextTick) {
-            this.show = false
-            this.contentLoaded = false
-            setTimeout(function() {
-                this.showWrapper = false
-            }.bind(this), 500)
-
-            let previousFocusEl = window.previousFocus ? document.querySelector(window.previousFocus) : false;
-            if (previousFocusEl) {
-                this._nt(() => {
-                    previousFocusEl.focus();
-                });
-                window.previousFocus = null;
-            }
-        },
-
-        handleEscape() {
-            if (this.show == true) {
-                this.closeModal();
-            }
-        },
-
-        refreshFocusableElements() {
-            var modal = document.querySelector('#' + this.bodyId);
-            if (!modal) {
-                this.focusableElements = [];
-                return;
-            }
-
-            this.focusableElements = modal.querySelectorAll(this._focusableElementSelector);
-        },
-
-        getFirstFocusableElement() {
-            if (!this.focusableElements.length) {
-                return null;
-            }
-
-            return this.focusableElements[0];
-        },
-
-        getLastFocusableElement() {
-            if (!this.focusableElements.length) {
-                return null;
-            }
-
-            return this.focusableElements[this.focusableElements.length - 1];
-        }
+window.openModal = function(type = 'slideout', previousFocusSelector = null) {
+    if (previousFocusSelector) {
+        window.previousFocus = previousFocusSelector;
     }
-};
 
-window.modalButton = function(handle = null, data = {}, type = 'slideout') {
-    return {
-        open: function($dispatch, previousFocusSelector) {
-            if (handle) {
-                htmx.find('#modal-handle').value = handle;
-                htmx.find('#modal-data').value = JSON.stringify(data);
-                htmx.trigger(htmx.find('#modal-body'), 'refresh');
-                $dispatch('openmodal', type);
-                if (previousFocusSelector) {
-                    window.previousFocus = previousFocusSelector;
-                }
-            }
-        }
-    }
+    window.dispatchEvent(new CustomEvent('openmodal', { detail: type }));
 };
 
 window.closeModal = function() {
     window.dispatchEvent(new CustomEvent('closemodal'));
+};
+
+// Returns focus to the element that opened the modal.
+window.restoreModalFocus = function() {
+    const previousFocusEl = window.previousFocus ? document.querySelector(window.previousFocus) : null;
+
+    if (previousFocusEl) {
+        previousFocusEl.focus();
+        window.previousFocus = null;
+    }
+};
+
+// Keeps Tab and Shift+Tab within the modal body.
+window.trapModalFocus = function(e) {
+    if (e.key !== 'Tab') {
+        return;
+    }
+
+    const focusableElements = document.getElementById('modal-body').querySelectorAll(focusableSelector);
+    const first = focusableElements[0];
+    const last = focusableElements[focusableElements.length - 1];
+
+    if (e.shiftKey && document.activeElement === first && last) {
+        last.focus();
+        e.preventDefault();
+    } else if (!e.shiftKey && document.activeElement === last && first) {
+        first.focus();
+        e.preventDefault();
+    }
 };

@@ -29,7 +29,6 @@
   },
   "dependencies": {
     "@tailwindcss/postcss": "^4.3.5",
-    "alpinejs": "^3.17.6",
     "swiper": "^14.5.0",
     "tailwindcss": "^4.3.5"
   },

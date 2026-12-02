@@ -19,12 +19,11 @@
   {% set formAction = formAction ~ 'subscribe' %}
 {% endif %}
 
+{% set submit = datastar.post('_includes/components/services/plans', { show: show, action: formAction }, { contentType: 'form' }) %}
 {% set attrs = {
   'class': 'md:flex',
-  's-method': 'post',
-  's-action': formAction,
-  's-indicator': "#plans-indicator",
-  's-confirm': confirm ? confirmMessage : '',
+  'data-on:submit': confirm ? "confirm('#{confirmMessage|e('js')}') && #{submit}" : submit,
+  'data-indicator': '_plansLoading',
 } %}
 
 {% set planInfo = plan ? plan.getInformation() : null %}
@@ -40,7 +39,7 @@
   {% set name = planInfo ? planInfo.title : plan.name %}
 
   <!-- Template: {{ _self }}.twig -->
-  <form sprig {{ attr(attrs) }}>
+  <form {{ attr(attrs) }}>
     <div class="services-plan md:flex md:flex-col md:flex-1 rounded-lg {{ isLoggedIn and isSubscribed ? 'bg-blue-50 border-2 border-blue-400' : 'bg-gray-100' }} p-8 relative">
       <div class="flex-1">
         {% if isLoggedIn and isSubscribed %}

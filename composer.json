@@ -29,7 +29,7 @@
     "nystudio107/craft-seomatic": "^5",
     "nystudio107/craft-twigpack": "^5",
     "oberon/starfield": "^3",
-    "putyourlightson/craft-sprig": "^3",
+    "putyourlightson/craft-datastar": "^1",
     "solspace/craft-freeform": "^5",
     "vlucas/phpdotenv": "^5"
   },
@@ -42,8 +42,7 @@
   "autoload": {
     "psr-4": {
       "modules\\": "modules",
-      "modules\\demos\\": "modules/demos/src/",
-      "sprig\\components\\": "sprig/components/"
+      "modules\\demos\\": "modules/demos/src/"
     }
   },
   "config": {

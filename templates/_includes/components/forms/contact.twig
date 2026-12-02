@@ -1,11 +1,4 @@
-{% set form = formId is defined and formId ? craft.freeform.form(formId, {
-  formAttributes: {
-    sprig: true,
-    's-indicator': '#form-indicator-' ~ formId,
-    's-action': 'freeform/api/form',
-    's-method': 'post',
-  }
-}) : null %}
+{% set form = formId is defined and formId ? craft.freeform.form(formId) : null %}
 
 {% if form %}
   <!-- Template: {{ _self }}.twig -->
@@ -36,18 +29,5 @@
       </div>
     </div>
     {{ form.renderClosingTag }}
-    <div id="form-indicator-{{ form.id }}" class="spinner-overlay">
-      {% include '_includes/components/spinner' %}
-    </div>
   </div>
-
-  {% if success is defined %}
-    <script>
-      {% if success and not form.hasErrors() %}
-          addNotification('notice', '{{ 'Form submitted.'|t }}');
-      {% elseif not success and form.hasErrors() %}
-          addNotification('error', '{{ 'There was a problem with your form submission.'|t }}');
-      {% endif %}
-    </script>
-  {% endif %}
 {% endif %}

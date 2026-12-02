@@ -1,9 +1,16 @@
 
 {% set radio = radio is not defined ? false : radio %}
 {% set account = account is not defined ? true : account %}
+
+{# Datastar submits the delete form back to this template. #}
+{% if submitted ?? false %}
+  {% do datastar.runAction('commerce/payment-sources/delete') %}
+{% endif %}
+
 {% set paymentSources = craft.commerce.paymentSources.getAllPaymentSourcesByCustomerId(currentUser.id) %}
 
 <!-- Template: {{ _self }}.twig -->
+<div id="payment-sources-list" data-on:refresh="{{ datastar.get(_self, { radio: radio, account: account }) }}" data-indicator="_paymentSourcesLoading">
 <div class="space-y-2">
   {% if paymentSources|length %}
     {% for paymentSource in paymentSources %}
@@ -13,7 +20,7 @@
                  type="radio"
                  name="paymentSourceId"
                  value="{{ paymentSource.id }}"
-                 x-model="id"
+                 data-bind="_paymentSourceId"
           />
         {% endif %}
 
@@ -27,12 +34,8 @@
             {% if account %}
               <div>
                 <form
-                    sprig
-                    s-val:card-deleted="true"
-                    s-method="post"
-                    s-action="commerce/payment-sources/delete"
-                    s-confirm="{{ 'Are you sure you wish to delete this card?'|t }}"
-                    s-indicator="#payment-sources-indicator"
+                    data-on:submit="confirm('{{ 'Are you sure you wish to delete this card?'|t|e('js') }}') && {{ datastar.post(_self, { radio: radio, account: account, submitted: true }, { contentType: 'form' }) }}"
+                    data-indicator="_paymentSourcesLoading"
                 >
                   {{ hiddenInput('id', paymentSource.id) }}
                   <button class="button button--small" type="submit">{{ 'Delete'|t }}</button>
@@ -45,10 +48,10 @@
     {% endfor %}
   {% endif %}
   {% if account %}
-    <div x-data="modalButton('card', {}, 'slideout')">
+    <div>
       <button id="add-card"
               class="option-select cursor-pointer text-black"
-              x-on:click.prevent="open($dispatch, '#add-card')"
+              data-on:click__prevent="openModal('slideout', '#add-card'); {{ datastar.get('_includes/components/modals/_body', { type: 'card' }) }}"
       >
         <div>
           <div class="flex justify-between items-center">
@@ -58,4 +61,5 @@
       </button>
     </div>
   {% endif %}
+</div>
 </div>

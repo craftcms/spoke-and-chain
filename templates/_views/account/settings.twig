@@ -23,13 +23,11 @@
             <h2 class="text-2xl">{{ 'Email & Password'|t }}</h2>
           </div>
           <div class="w-full md:w-2/3 space-y-2 md:pr-16 relative">
-            {{ sprig('_includes/components/forms/user', {
+            {% include '_includes/components/forms/user' with {
               newPasswordHelp: entry.plainText1 ?? '',
               currentPasswordHelp: entry.plainText2 ?? '',
-            }, {
-              id: 'user-form',
-            }) }}
-            <div id="user-indicator" class="spinner-overlay">
+            } only %}
+            <div id="user-indicator" class="spinner-overlay" data-class="{ 'spinner-overlay--show': $_userLoading }">
               {% include '_includes/components/spinner' %}
             </div>
           </div>
@@ -43,12 +41,8 @@
             <h2 class="text-2xl">{{ 'Credit Cards'|t }}</h2>
           </div>
           <div class="w-full md:w-2/3 md:pr-16 relative">
-            {{ sprig('_includes/components/payment/sourcesList', {}, {
-              id: 'payment-sources-list',
-              's-include': '#payment-sources-list',
-              's-indicator': '#payment-sources-indicator'
-            }) }}
-            <div id="payment-sources-indicator" class="spinner-overlay">
+            {% include '_includes/components/payment/sourcesList' only %}
+            <div id="payment-sources-indicator" class="spinner-overlay" data-class="{ 'spinner-overlay--show': $_paymentSourcesLoading }">
               {% include '_includes/components/spinner' %}
             </div>
           </div>
@@ -63,13 +57,8 @@
           </div>
 
           <div class="w-full md:w-2/3 md:pr-16">
-            {{ sprig('_includes/components/address/list', {}, {
-              id: 'address-list',
-              class: 'address-list',
-              's-include': '#address-list',
-              's-indicator': '#address-list-indicator'
-            }) }}
-            <div id="address-list-indicator" class="spinner-overlay">
+            {% include '_includes/components/address/list' only %}
+            <div id="address-list-indicator" class="spinner-overlay" data-class="{ 'spinner-overlay--show': $_addressListLoading }">
               {% include '_includes/components/spinner' %}
             </div>
           </div>

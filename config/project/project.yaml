@@ -1,4 +1,4 @@
-dateModified: 1796241735
+dateModified: 1796250948
 elementSources:
   craft\elements\Asset:
     -
@@ -214,6 +214,10 @@ plugins:
     enabled: true
     licenseKey: SI24H20R5SQCC22FZMXL94F7
     schemaVersion: 5.7.0.0
+  datastar:
+    edition: standard
+    enabled: true
+    schemaVersion: 1.0.0
   freeform:
     edition: pro
     enabled: true
@@ -350,10 +354,6 @@ plugins:
       submitSitemaps: false
       truncateDescriptionTags: '1'
       truncateTitleTags: '1'
-  sprig:
-    edition: standard
-    enabled: true
-    schemaVersion: 1.0.1
   starfield:
     edition: standard
     enabled: true
