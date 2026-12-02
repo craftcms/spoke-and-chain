@@ -51,7 +51,7 @@
 
 <script>
   // Refresh other components
-  {% if success is defined and success %}
+  {% if sprig.isSuccess %}
     var addressLists = htmx.findAll('.address-list');
     addressLists.forEach(function(list) {
         htmx.trigger(list, 'refresh');

@@ -14,14 +14,15 @@ window.modal = function() {
             var _this = this;
             this._nt = $nextTick;
 
-            htmx.on('htmx:beforeSwap', function(event) {
+            // Not htmx.on(), which waits for a DOMContentLoaded event that has already fired when Alpine starts.
+            document.body.addEventListener('htmx:beforeSwap', function(event) {
                 if (event.detail.target.getAttribute('id') == this.bodyId) {
                     this.contentLoaded = false;
                     this.focusableElements = [];
                 }
             }.bind(this));
 
-            htmx.on('htmx:afterSwap', function(event) {
+            document.body.addEventListener('htmx:afterSwap', function(event) {
                 if (event.detail.target.getAttribute('id') == this.bodyId) {
                     this.contentLoaded = true;
                     this.refreshFocusableElements();
