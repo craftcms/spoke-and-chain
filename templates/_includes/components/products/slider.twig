@@ -26,7 +26,13 @@
           <div class="swiper-wrapper">
             {% for image in images %}
               <div class="swiper-slide flex justify-center items-center">
-                <img class="block h-full" src="{{ image.url }}" alt="{{ image.title }}">
+                {{ tag('img', {
+                  class: 'block h-full',
+                  src: image.extension != 'svg' and craft.app.images.supportsWebP ? image.getUrl({ format: 'webp' }) : image.url,
+                  alt: image.title,
+                  loading: loop.first ? 'eager' : 'lazy',
+                  fetchpriority: loop.first ? 'high' : null,
+                }) }}
               </div>
             {% endfor %}
           </div>
