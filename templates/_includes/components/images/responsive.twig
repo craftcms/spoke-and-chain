@@ -17,13 +17,29 @@
 {# showAlt: boolean - whether or not to output the alt attribute #}
 {% set showAlt = showAlt ?? true %}
 
-{# Apply the transform if we have it #}
-{% if transform and image %}{% do image.setTransform(transform) %}{% endif %}
+{# loading: 'lazy' (default) or 'eager' for images that show above the fold #}
+{% set loading = loading ?? 'lazy' %}
+
+{# fetchpriority: 'high' for the image that's the largest contentful paint #}
+{% set fetchpriority = fetchpriority ?? null %}
+
+{# webp: boolean - whether to transform to WebP, which some email clients can't show #}
+{% set webp = webp ?? true %}
+
+{# Apply the transform if we have it, as WebP when the server can write it #}
+{% if transform and image %}
+  {% if webp and transform is iterable and image.extension != 'svg' and craft.app.images.supportsWebP %}
+    {% set transform = transform|merge({ format: 'webp' }) %}
+  {% endif %}
+  {% do image.setTransform(transform) %}
+{% endif %}
 
 {# Variables #}
 {% set tagOptions = image ? {
   src: image.url,
   alt: showAlt ? imageAlt : null,
+  loading: loading,
+  fetchpriority: fetchpriority,
 } : null %}
 {% set tagOptions = tagOptions|merge({ width: image.width, height: image.height }) %}
 {% set tagOptions = class ? tagOptions|merge({ class: class }) : tagOptions %}
