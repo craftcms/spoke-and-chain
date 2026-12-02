@@ -1,0 +1,64 @@
+/*
+ * An optional control panel tweak for the reviews’ Stars field, a built-in Radio Buttons field.
+ * It lays the options out in a row, shows only their star icons, and highlights every star up
+ * to the selected one. The radio inputs and their “0 stars” to “5 stars” labels stay in place,
+ * so keyboard and screen reader use is the same as an unstyled radio group.
+ * Remove this file and StarRatingAsset, and the field falls back to regular radio buttons.
+ */
+.field[data-attribute="stars"] .radio-group {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 2px;
+}
+
+.field[data-attribute="stars"] .radio-group > div {
+    margin: 0;
+}
+
+.field[data-attribute="stars"] .radio-group input.radio + label {
+    display: block;
+    padding: 4px 6px;
+    border-radius: var(--small-border-radius, 4px);
+    color: #64748b;
+    cursor: pointer;
+}
+
+/* Hide Craft’s radio circle; the star is the control. */
+.field[data-attribute="stars"] .radio-group input.radio + label::before,
+.field[data-attribute="stars"] .radio-group input.radio + label::after {
+    display: none;
+}
+
+.field[data-attribute="stars"] .radio-group .cp-icon {
+    --icon-size: 20px;
+    --icon-color: currentColor;
+}
+
+/* The first option is “0 stars”. */
+.field[data-attribute="stars"] .radio-group > div:first-child .cp-icon {
+    --icon-size: 14px;
+}
+
+/* Keep each option’s text for screen readers, but show only the icon. */
+.field[data-attribute="stars"] .radio-group label span:not(.cp-icon) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.field[data-attribute="stars"] .radio-group > div:not(:first-child):has(~ div > input.radio:checked) label,
+.field[data-attribute="stars"] .radio-group > div:not(:first-child) > input.radio:checked + label {
+    color: #a16207;
+}
+
+.field[data-attribute="stars"] .radio-group > div:first-child > input.radio:checked + label {
+    color: #1e293b;
+}
+
+.field[data-attribute="stars"] .radio-group input.radio:focus-visible + label {
+    box-shadow: var(--focus-ring);
+}

@@ -79,7 +79,7 @@ class Reviews extends BaseObject
             }
 
             /** @phpstan-ignore-next-line */
-            $reviewsByProductId[$product->id]['total'] += $review->stars;
+            $reviewsByProductId[$product->id]['total'] += (int)$review->stars->value;
             $reviewsByProductId[$product->id]['reviews'][] = $review;
         }
 
