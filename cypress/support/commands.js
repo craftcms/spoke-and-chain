@@ -38,12 +38,13 @@ Cypress.Commands.add("cpLogin", (loginName, password) => {
         password = Cypress.env('CP_PASSWORD')
     }
 
-    cy.cpVisit('/')
+    cy.cpVisit('/login')
 
-    cy.get('input[name=username]').type(loginName);
-    cy.get('input[name=password]').type(password);
-    cy.get('#login-form').submit();
-    cy.cpVisit('/dashboard')
+    // The login page also has a hidden username field for resetting passwords.
+    cy.get('input[name=username]:visible').type(loginName);
+    cy.get('input[name=password]:visible').type(password);
+    cy.contains('button', 'Sign in').click();
+    cy.location('pathname').should('not.contain', '/login')
 })
 
 Cypress.Commands.add("login", (loginName, password) => {

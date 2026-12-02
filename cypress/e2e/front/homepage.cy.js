@@ -6,7 +6,7 @@ sizes.forEach((size) => {
             cy.setViewportSize(size)
         })
 
-        it(`should show an “All bikes” button`, function () {
+        it(`should show a “Let’s Ride!” button`, function () {
             cy.visit('/')
 
             cy.get('.aspect-ratio-hero-home a.button')
