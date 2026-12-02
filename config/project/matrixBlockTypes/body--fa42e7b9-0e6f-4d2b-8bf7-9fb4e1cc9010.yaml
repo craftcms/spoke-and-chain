@@ -39,22 +39,44 @@ fields:
       availableTransforms: '*'
       availableVolumes: '*'
       columnType: text
-      configSelectionMode: choose
       defaultTransform: ''
-      manualConfig: ''
+      enableSourceEditingForNonAdmins: false
+      headingLevels:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+      options:
+        code:
+          indentSequence: '    '
+        htmlSupport:
+          allow:
+            -
+              attributes: true
+              classes: true
       purifierConfig: null
       purifyHtml: true
-      redactorConfig: null
-      removeEmptyTags: true
-      removeInlineStyles: true
-      removeNbsp: true
-      showHtmlButtonForNonAdmins: false
       showUnpermittedFiles: false
       showUnpermittedVolumes: false
-      uiMode: enlarged
+      toolbar:
+        - sourceEditing
+        - '|'
+        - heading
+        - '|'
+        - blockQuote
+        - codeBlock
+        - bold
+        - italic
+        - strikethrough
+        - bulletedList
+        - numberedList
+        - insertImage
+        - link
     translationKeyFormat: null
     translationMethod: none
-    type: craft\redactor\Field
+    type: craft\ckeditor\Field
   03f1355e-67b8-457a-b8e9-20cbc34af8c4: # Intro
     columnSuffix: null
     contentColumnType: boolean

@@ -1,4 +1,4 @@
-dateModified: 1796237177
+dateModified: 1796241735
 elementSources:
   craft\elements\Asset:
     -
@@ -205,6 +205,10 @@ plugins:
     edition: standard
     enabled: true
     schemaVersion: '2.0'
+  ckeditor:
+    edition: standard
+    enabled: true
+    schemaVersion: 5.6.0.0
   commerce:
     edition: pro
     enabled: true
@@ -315,10 +319,6 @@ plugins:
       clientName: ''
       myCompanyName: ''
       templatePath: _guide
-  redactor:
-    edition: standard
-    enabled: true
-    schemaVersion: 2.3.0
   seomatic:
     edition: standard
     enabled: true
