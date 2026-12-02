@@ -46,5 +46,5 @@ button.option-select {
 }
 
 .option-select input[type=radio]:focus ~ label {
-    @apply ring;
+    @apply ring-3 ring-blue-500/50;
 }

@@ -26,17 +26,14 @@
         } only %}
       {% endfor %}
     </div>
-    {% if success is defined and success and flashes is defined %}
+    {% if sprig.isSuccess %}
       <script>
         var subHistory = htmx.find('#subscription-history');
         if (subHistory) {
           htmx.trigger(subHistory, 'refresh');
         }
 
-        {% set notice = flashes['notice'] ?? null %}
-        {% if notice %}
-          addNotification('notice', '{{ notice ? notice|e('js') : 'Subscription activated'|t }}');
-        {% endif %}
+        addNotification('notice', '{{ sprig.message ? sprig.message|e('js') : 'Subscription activated'|t }}');
       </script>
     {% endif %}
   {% endif %}

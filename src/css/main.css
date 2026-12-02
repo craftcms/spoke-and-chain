@@ -1,45 +1,99 @@
-/* Libs */
-@import 'libs/swiper';
+/*
+ * Tailwind 2 put every rule in one cascade, so component and element rules
+ * could override utilities by specificity. Tailwind 4's layers would let any
+ * utility win instead, so everything except the resets shares the utilities
+ * layer, in the same order as before.
+ */
+@layer theme, base, components, utilities;
 
-/* Tailwind */
-@import 'tailwindcss/base';
-@import 'tailwindcss/components';
+@import 'tailwindcss/theme.css' layer(theme);
+
+/* Libs */
+@import 'swiper/css' layer(base);
+@import 'swiper/css/navigation' layer(base);
+@import 'swiper/css/pagination' layer(base);
+
+@import 'tailwindcss/preflight.css' layer(base);
 
 /* Elements */
-@import 'elements/abbr';
-@import 'elements/address';
-@import 'elements/anchor';
-@import 'elements/blockquote';
-@import 'elements/body';
-@import 'elements/cite';
-@import 'elements/code';
-@import 'elements/figure';
-@import 'elements/form';
-@import 'elements/headings';
-@import 'elements/html';
-@import 'elements/image';
-@import 'elements/lists';
-@import 'elements/nav';
-@import 'elements/paragraphs';
-@import 'elements/rule';
-@import 'elements/strong';
-@import 'elements/sub-super';
-@import 'elements/swiper';
-@import 'elements/table';
+@import './elements/abbr.css' layer(utilities);
+@import './elements/address.css' layer(utilities);
+@import './elements/anchor.css' layer(utilities);
+@import './elements/blockquote.css' layer(utilities);
+@import './elements/body.css' layer(utilities);
+@import './elements/cite.css' layer(utilities);
+@import './elements/code.css' layer(utilities);
+@import './elements/figure.css' layer(utilities);
+@import './elements/form.css' layer(utilities);
+@import './elements/headings.css' layer(utilities);
+@import './elements/html.css' layer(utilities);
+@import './elements/image.css' layer(utilities);
+@import './elements/lists.css' layer(utilities);
+@import './elements/nav.css' layer(utilities);
+@import './elements/paragraphs.css' layer(utilities);
+@import './elements/rule.css' layer(utilities);
+@import './elements/strong.css' layer(utilities);
+@import './elements/sub-super.css' layer(utilities);
+@import './elements/swiper.css' layer(utilities);
+@import './elements/table.css' layer(utilities);
 
 /* Utilities */
-@import 'utilities/aspect-ratio';
-@import 'utilities/center';
-@import 'utilities/hide';
-@import 'utilities/table-data';
+@import './utilities/aspect-ratio.css';
+@import './utilities/center.css';
+@import './utilities/hide.css' layer(utilities);
+@import './utilities/table-data.css' layer(utilities);
 
 /* Components */
-@import 'components/button';
-@import 'components/header';
-@import 'components/modal';
-@import 'components/option-select';
-@import 'components/spinner';
+@import './components/button.css' layer(utilities);
+@import './components/header.css' layer(utilities);
+@import './components/modal.css' layer(utilities);
+@import './components/option-select.css' layer(utilities);
+@import './components/spinner.css' layer(utilities);
 
-/* Tailwind utilities */
-@import 'tailwindcss/utilities';
-@import 'utilities/max-h';
+/* Tailwind utilities, scanning only the templates and scripts for classes */
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+@source '../../templates';
+@source '../js';
+
+@theme {
+  --breakpoint-xxl: 1440px;
+  --breakpoint-2xl: initial;
+  --text-xxs: 0.625rem;
+  --list-style-type-square: square;
+}
+
+/* Tailwind 2's defaults that Tailwind 4 changed */
+@layer base {
+  ::placeholder {
+    color: var(--color-gray-400);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* Tailwind 2 centred and padded the container from tailwind.config.js */
+@utility container {
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+@utility transition-height {
+  transition-property: height;
+  transition-timing-function: var(--default-transition-timing-function);
+  transition-duration: var(--default-transition-duration);
+}
+
+@utility transition-position {
+  transition-property: top, right, bottom, left;
+  transition-timing-function: var(--default-transition-timing-function);
+  transition-duration: var(--default-transition-duration);
+}
+
+@utility transition-spacing {
+  transition-property: margin, padding;
+  transition-timing-function: var(--default-transition-timing-function);
+  transition-duration: var(--default-transition-duration);
+}

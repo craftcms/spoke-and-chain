@@ -72,7 +72,7 @@ select {
     @apply border border-gray-300;
     @apply py-2 px-3;
     @apply w-full;
-    @apply outline-none;
+    @apply outline-hidden;
     color: inherit;
 }
 

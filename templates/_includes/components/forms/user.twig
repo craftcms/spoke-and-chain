@@ -34,11 +34,8 @@
   </div>
 </form>
 
-{% if success is defined and success and flashes is defined and flashes|length and not errors|length %}
+{% if sprig.isSuccess and sprig.message %}
   <script>
-    {% set notice = flashes.notice ?? null %}
-    {% if notice %}
-      addNotification('notice', '{{ notice|e('js') }}');
-    {% endif %}
+    addNotification('notice', '{{ sprig.message|e('js') }}');
   </script>
 {% endif %}

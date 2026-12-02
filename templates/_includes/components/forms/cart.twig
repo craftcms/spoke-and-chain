@@ -39,10 +39,7 @@
 
 <script>
     // Refresh other components
-    {% if success is defined and success and flashes is defined and flashes|length %}
-      {% set notice = flashes.notice ?? null %}
-      {% if notice %}
-        addNotification('notice', '{{ notice|e('js') }}');
-      {% endif %}
+    {% if sprig.isSuccess and sprig.message %}
+      addNotification('notice', '{{ sprig.message|e('js') }}');
     {% endif %}
 </script>

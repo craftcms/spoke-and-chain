@@ -52,7 +52,7 @@
 
 <script>
   // Refresh other components
-  {% if success is defined and success %}
+  {% if sprig.isSuccess %}
     htmx.trigger(htmx.find('#payment-sources-list'), 'refresh');
     closeModal();
     addNotification('notice', '{{ 'Card added'|t }}');

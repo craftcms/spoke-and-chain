@@ -9,18 +9,20 @@ window.modal = function() {
         _nt: null,
         _focusableElementSelector: 'button, [href], input:not([type="hidden"]), select, textarea, [tabindex]:not([tabindex="-1"])',
 
-        init: function($nextTick) {
+        // Not named init(), which Alpine 3 calls on its own without arguments.
+        setup: function($nextTick) {
             var _this = this;
             this._nt = $nextTick;
 
-            htmx.on('htmx:beforeSwap', function(event) {
+            // Not htmx.on(), which waits for a DOMContentLoaded event that has already fired when Alpine starts.
+            document.body.addEventListener('htmx:beforeSwap', function(event) {
                 if (event.detail.target.getAttribute('id') == this.bodyId) {
                     this.contentLoaded = false;
                     this.focusableElements = [];
                 }
             }.bind(this));
 
-            htmx.on('htmx:afterSwap', function(event) {
+            document.body.addEventListener('htmx:afterSwap', function(event) {
                 if (event.detail.target.getAttribute('id') == this.bodyId) {
                     this.contentLoaded = true;
                     this.refreshFocusableElements();
@@ -109,45 +111,6 @@ window.modal = function() {
             }
 
             return this.focusableElements[this.focusableElements.length - 1];
-        },
-
-        modalEffects: {
-            ['x-transition:enter']() {
-                if (this.modalType == 'slideout') {
-                    return 'transform transition ease-in-out duration-500 sm:duration-700';
-                }
-                return 'transition ease-out duration-300';
-            },
-            ['x-transition:enter-start']() {
-                if (this.modalType == 'slideout') {
-                    return 'translate-x-full';
-                }
-                return 'opacity-0';
-            },
-            ['x-transition:enter-end']() {
-                if (this.modalType == 'slideout') {
-                    return 'translate-x-0';
-                }
-                return 'opacity-100';
-            },
-            ['x-transition:leave']() {
-                if (this.modalType == 'slideout') {
-                    return 'transform transition ease-in-out duration-500 sm:duration-700';
-                }
-                return 'transition ease-out duration-300';
-            },
-            ['x-transition:leave-start']() {
-                if (this.modalType == 'slideout') {
-                    return 'translate-x-0';
-                }
-                return 'opacity-100';
-            },
-            ['x-transition:leave-end']() {
-                if (this.modalType == 'slideout') {
-                    return 'translate-x-full';
-                }
-                return 'opacity-0';
-            },
         }
     }
 };
