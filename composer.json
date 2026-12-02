@@ -25,7 +25,6 @@
     "craftcms/cms": "^5.12",
     "craftcms/commerce": "^5",
     "craftcms/store-hours": "^4",
-    "craftcms/yii2-dynamodb": "^2",
     "fakerphp/faker": "^1",
     "nystudio107/craft-seomatic": "^5",
     "nystudio107/craft-twigpack": "^5",

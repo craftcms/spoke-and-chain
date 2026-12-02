@@ -4,6 +4,10 @@
 
 `npm run build` writes `web/assets/dist/`, which is committed because the demo infrastructure serves it as-is. Commit a rebuild separately from other work, in its own commit with a message like “Rebuild”.
 
+## Seed
+
+`seed.sql` (Git LFS) is the database the demo installs from, with Craft's `cache` and `phpsessions` tables, which `config/app.php` and `config/app.web.php` use because the demo infrastructure can't rely on files. To change it, restore it, make the change, and run `php craft db/backup seed.sql --overwrite`. Don't create the local admin or run the tests first, or they end up in the dump.
+
 ## Tests
 
 The Cypress specs in `cypress/e2e/` run against a seeded site. Run them in Chrome for Testing:

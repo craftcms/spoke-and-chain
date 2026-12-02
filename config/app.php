@@ -17,16 +17,22 @@
  * your config/ folder, alongside this one.
  */
 
-
-use Bugsnag\Client;
-use craft\helpers\App;
-use MeadSteve\MonoSnag\BugsnagHandler;
-use samdark\log\PsrTarget;
-
 return [
     'modules' => [
         'demos' => \modules\demos\Module::class,
         'spoke' => \modules\Module::class,
     ],
     'bootstrap' => ['spoke', 'demos'],
+    'components' => [
+        // The demos live on special infrastructure that can’t rely on the default file-based cache.
+        // (You probably don’t need to worry about this in other projects!)
+        'cache' => function() {
+            $config = [
+                'class' => craft\cache\DbCache::class,
+                'defaultDuration' => Craft::$app->getConfig()->getGeneral()->cacheDuration,
+            ];
+
+            return Craft::createObject($config);
+        },
+    ],
 ];

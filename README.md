@@ -121,6 +121,19 @@ Classes actively being used should be detected automatically, but you can encour
 
 If you can’t avoid programmatic concatenation, use Tailwind’s [safelist](https://tailwindcss.com/docs/optimizing-for-production#safelisting-specific-classes) option in `tailwind.config.js`.
 
+### Updating the seed
+
+The demo installs from `seed.sql` (stored with [Git LFS](https://git-lfs.com)). To change the content, content model, or Craft version that it ships with, start from a fresh import, make your changes, and write the database back to `seed.sql`:
+
+```sh
+ddev import-db --file=seed.sql
+ddev craft up
+# Make your changes, then:
+ddev craft db/backup seed.sql --overwrite
+```
+
+Commit `seed.sql` with the project config it matches.
+
 ### Testing
 
 Cypress tests cover multiple parts of the website:
