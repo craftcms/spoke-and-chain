@@ -1,44 +1,54 @@
+{% set id = id is not defined ? 'address-list' : id %}
 {% set model = model is not defined ? 'address' : model %}
 {% set radio = radio is not defined ? null : radio %}
 {% set showDelete = showDelete is not defined ? true : showDelete %}
+{% set variables = { id: id, model: model, radio: radio, showDelete: showDelete } %}
+{% set indicator = '_' ~ id|camel ~ 'Loading' %}
+
+{# Datastar submits the delete form back to this template. #}
+{% if submitted ?? false %}
+  {% do datastar.runAction('users/delete-address') %}
+{% endif %}
 
 <!-- Template: {{ _self }}.twig -->
-<div class="space-y-2">
-  {% for address in currentUser.getAddresses() %}
-    <div class="option-select">
-      {% if model and radio %}
-        <input id="{{ model }}-{{ address.id }}" type="radio" name="{{ radio }}" value="{{ address.id }}" x-model="{{ model }}">
-      {% endif %}
+<div id="{{ id }}" class="address-list" data-on:refresh="{{ datastar.get(_self, variables) }}" data-indicator="{{ indicator }}">
+  <div class="space-y-2">
+    {% for address in currentUser.getAddresses() %}
+      <div class="option-select">
+        {% if model and radio %}
+          <input id="{{ model }}-{{ address.id }}" type="radio" name="{{ radio }}" value="{{ address.id }}" data-bind="_{{ model }}">
+        {% endif %}
 
-      {% if model %}
-        <label for="{{ model }}-{{ address.id }}">
-      {% endif %}
-      {% include '_includes/components/address/lines' with { address: address } %}
-      {% if model %}
-        </label>
-      {% endif %}
+        {% if model %}
+          <label for="{{ model }}-{{ address.id }}">
+        {% endif %}
+        {% include '_includes/components/address/lines' with { address: address } %}
+        {% if model %}
+          </label>
+        {% endif %}
 
-      {% include '_includes/components/address/editButton' with {
-        address: address,
-        redirectUrl: '',
-      } %}
+        {% include '_includes/components/address/editButton' with {
+          address: address,
+          redirectUrl: '',
+        } %}
 
-      {% if showDelete %}
-        <div class="absolute text-right mb-4 bottom-0 right-0 pr-4 sm:pr-8">
-          <form sprig s-method="post" s-action="users/delete-address" s-confirm="{{ "Are you sure you wish to delete this address?"|t }}">
-            {{ hiddenInput('addressId', address.id) }}
+        {% if showDelete %}
+          <div class="absolute text-right mb-4 bottom-0 right-0 pr-4 sm:pr-8">
+            <form data-on:submit="confirm('{{ "Are you sure you wish to delete this address?"|t|e('js') }}') && {{ datastar.post(_self, variables|merge({ submitted: true }), { contentType: 'form' }) }}" data-indicator="{{ indicator }}">
+              {{ hiddenInput('addressId', address.id) }}
 
-            <button class="button chromeless" type="submit">{{ 'Delete'|t }}</button>
-          </form>
-        </div>
-      {% endif %}
-    </div>
-  {% endfor %}
-  <div x-data="modalButton('address', { id: 'new', method: 'post', action: 'users/save-address' }, 'slideout')">
-    <button id="add-address" class="option-select text-black" x-on:click.prevent="open($dispatch, '#add-address')">
-      <div>
-        <strong>{{ 'Add address'|t }}</strong>
+              <button class="button chromeless" type="submit">{{ 'Delete'|t }}</button>
+            </form>
+          </div>
+        {% endif %}
       </div>
-    </button>
+    {% endfor %}
+    <div>
+      <button id="add-address" class="option-select text-black" data-on:click__prevent="openModal('slideout', '#add-address'); {{ datastar.get('_includes/components/modals/_body', { type: 'address', data: { id: 'new', method: 'post', action: 'users/save-address' } }) }}">
+        <div>
+          <strong>{{ 'Add address'|t }}</strong>
+        </div>
+      </button>
+    </div>
   </div>
 </div>

@@ -11,10 +11,6 @@
 {# Output #}
 {% if materials|length %}
   <div>
-    <input type="hidden" name="materials[]" value="">
-    <template x-for="material in materials">
-      <input type="hidden" name="materials[]" :value="material">
-    </template>
     {% if heading and showHeading %}
       <h3 class="uppercase text-xs text-gray-600">{{ heading }}</h3>
     {% endif %}
@@ -25,7 +21,7 @@
             id="material-filter-{{ materialCategory.id }}"
             class="{% if materialCategory.slug in selectedMaterials %}bg-gray-200 {% endif %}flex justify-between w-full items-center group font-medium text-black hover:text-red-600 block px-3 py-1 rounded"
             href="{{ urls[materialCategory.slug] ?? '' }}"
-            x-on:click.prevent="toggle('materials', '{{ materialCategory.slug }}', $event)"
+            data-on:click__prevent="$filter.materials = $filter.materials.includes('{{ materialCategory.slug }}') ? $filter.materials.filter(m => m != '{{ materialCategory.slug }}') : [...$filter.materials, '{{ materialCategory.slug }}']; el.dispatchEvent(new Event('refresh', { bubbles: true }))"
             role="checkbox"
             aria-controls="products-list"
           >

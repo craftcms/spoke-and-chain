@@ -228,12 +228,10 @@
             </div>
 
             {% if reviews|length > 1 %}
-              <div x-data="modalButton('reviews', { id: {{ product.id }}, title: '{{ product.title|e('js') }}' }, 'slideout')"
-                   class="mt-4"
-              >
+              <div class="mt-4">
                 <a class="button"
                    href="#"
-                   x-on:click.prevent="open($dispatch)"
+                   data-on:click__prevent="openModal('slideout'); {{ datastar.get('_includes/components/modals/_body', { type: 'reviews', data: { id: product.id, title: product.title } }) }}"
                 >{{ 'See all reviews'|t }}</a>
               </div>
             {% endif %}

@@ -1,8 +1,22 @@
-{% set errors = errors is not defined ? [] : errors %}
+{% set variables = { newPasswordHelp: newPasswordHelp, currentPasswordHelp: currentPasswordHelp } %}
+{% set errors = [] %}
+
+{# Datastar submits the form back to this template. #}
+{% if submitted ?? false %}
+  {% set response = datastar.runAction('users/save-user') %}
+  {% if response.isSuccessful %}
+    {% executescript %}
+      addNotification('notice', '{{ response.data.message|e('js') }}');
+    {% endexecutescript %}
+  {% else %}
+    {% set errors = response.data.errors ?? [] %}
+    {% set user = { email: craft.app.request.getBodyParam('email') } %}
+  {% endif %}
+{% endif %}
 {% set errorKeys = errors and errors|length ? errors|keys : [] %}
 
 <!-- Template: {{ _self }}.twig -->
-<form sprig s-method="post" s-action="users/save-user" accept-charset="UTF-8" s-indicator="#user-indicator">
+<form id="user-form" accept-charset="UTF-8" data-on:submit="{{ datastar.post(_self, variables|merge({ submitted: true }), { contentType: 'form' }) }}" data-indicator="_userLoading">
   {{ hiddenInput('userId', currentUser.id) }}
 
   <div class="mt-3">
@@ -33,12 +47,3 @@
     <button class="button submit" type="submit">{{ 'Save'|t }}</button>
   </div>
 </form>
-
-{% if success is defined and success and flashes is defined and flashes|length and not errors|length %}
-  <script>
-    {% set notice = flashes.notice ?? null %}
-    {% if notice %}
-      addNotification('notice', '{{ notice|e('js') }}');
-    {% endif %}
-  </script>
-{% endif %}

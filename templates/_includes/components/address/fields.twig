@@ -9,14 +9,7 @@
 {% set idField = modelName ? 'id'|namespaceInputId(modelName) : 'addressId' %}
 
 <!-- Template: {{ _self }}.twig -->
-<div x-data="addresses()" x-init="
-  modelId = '{{ model and model.id ? model.id : "null" }}';
-  countryCode = {{ countryCode ? "'#{countryCode}'"|raw : 'null' }};
-  administrativeArea = {{ administrativeArea ? "'#{administrativeArea}'"|raw : 'null' }};
-  modelName = '{{ modelName }}';
-  toggleStates();
-"
->
+<div>
   {% if model and model.id and outputIdField %}
     {{ hiddenInput(idField, model.id) }}
   {% elseif model and not model.id %}
@@ -65,19 +58,20 @@
         name: modelName ? 'countryCode'|namespaceInputName(modelName) : 'countryCode',
         options : [{value: '', label: '---'}]|merge(countryOptions),
         attributes: {
-          'x-on:change': 'onChange'
+          'data-on:change': "updateStateField(el.value, '#{idName}-state')",
         }
       } %}
       {% include '_includes/components/forms/errorList' with { errors: errors['countryCode'] ?? [] } only %}
     </div>
     <div class="flex-1 mx-4">
-      <label x-show="showStateSelect" for="{{ idName }}-state">{{ 'State'|t }}</label>
-      <div class="w-full" x-show="showStateSelect">
+      {% set countryStates = states[countryCode] ?? [] %}
+      <label for="{{ idName }}-state"{% if not countryStates %} hidden{% endif %}>{{ 'State'|t }}</label>
+      <div id="{{ idName }}-state-field" class="w-full"{% if not countryStates %} hidden{% endif %}>
         {% set stateSelect %}
-          <select :id="stateSelectId" class="appearance-none block w-full bg-white border border-gray-300 rounded-md py-2 pl-3 pr-10 text-base leading-6 text-gray-900 focus:outline-hidden focus:shadow-outline-blue focus:border-blue-300 sm:text-sm sm:leading-5" name="{{ modelName ? 'administrativeArea'|namespaceInputName(modelName) : 'administrativeArea' }}" x-model="administrativeArea">
-            <template x-for="(state, index) in states()" :key="state.id">
-              <option :value="state.id" x-text="state.name" :selected="stateSelected(state)"></option>
-            </template>
+          <select id="{{ idName }}-state" class="appearance-none block w-full bg-white border border-gray-300 rounded-md py-2 pl-3 pr-10 text-base leading-6 text-gray-900 focus:outline-hidden focus:shadow-outline-blue focus:border-blue-300 sm:text-sm sm:leading-5" name="{{ modelName ? 'administrativeArea'|namespaceInputName(modelName) : 'administrativeArea' }}">
+            {% for stateCode, stateName in countryStates %}
+              <option value="{{ stateCode }}"{% if stateCode == administrativeArea %} selected{% endif %}>{{ stateName }}</option>
+            {% endfor %}
           </select>
         {% endset %}
         {% include '_includes/components/forms/select' with {

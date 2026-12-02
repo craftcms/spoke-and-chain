@@ -14,22 +14,19 @@
       <div class="text-right">{{ order.totalTaxAsCurrency }}</div>
     </div>
     {% if form or order.couponCode %}
-      <div x-data="{ show: {{ show }}, showInput(nxt) { this.show = true; nxt(function() {document.querySelector('#coupon').focus();}); } }" class="flex w-full justify-between pb-1" x-bind:class="{ 'items-center': !show, 'items-start': show }">
+      <div data-signals="{ _showCoupon: {{ show }} }" class="flex w-full justify-between pb-1 {{ show == 'true' ? 'items-start' : 'items-center' }}" data-class="{ 'items-center': !$_showCoupon, 'items-start': $_showCoupon }">
         <div>{{ 'Coupon'|t }}</div>
         <div>
           {% if not order.couponCode and form %}
-            <template x-if="!show">
-              <a class="coupon-trigger" href="#" x-on:click.prevent="showInput($nextTick)">{{ 'Enter coupon'|t }}</a>
-            </template>
+            <a class="coupon-trigger" href="#" data-show="!$_showCoupon" data-on:click__prevent="$_showCoupon = true; setTimeout(() => document.querySelector('#coupon').focus())"{% if show == 'true' %} style="display: none"{% endif %}>{{ 'Enter coupon'|t }}</a>
           {% elseif order.couponCode and form and not order.getErrors('couponCode')|length %}
-            <template x-if="show==false">
-              <div class="text-right">{{ order.couponCode }} <a href="#" x-on:click.prevent="showInput($nextTick)">{{ 'edit'|t }}</a></div>
-            </template>
+            <div class="text-right" data-show="!$_showCoupon"{% if show == 'true' %} style="display: none"{% endif %}>{{ order.couponCode }} <a href="#" data-on:click__prevent="$_showCoupon = true; setTimeout(() => document.querySelector('#coupon').focus())">{{ 'edit'|t }}</a></div>
           {% elseif order.couponCode and not form %}
             <div class="text-right">{{ order.couponCode }}</div>
           {% endif %}
           {% if form %}
-            <template x-if="show">
+            {# The coupon input is disabled while hidden, so cart updates don't submit it #}
+            <div data-show="$_showCoupon"{% if show == 'false' %} style="display: none"{% endif %}>
               <div class="flex items-center">
                 <div class="pl-2">
                   <label for="coupon">{{ 'Coupon Code'|t }}</label>
@@ -37,10 +34,12 @@
                          type="text"
                          name="couponCode"
                          value="{{ order.couponCode }}"
-                         class="{{ not order.getErrors('couponCode')|length ?: 'border-red-600' }}" 
+                         class="{{ not order.getErrors('couponCode')|length ?: 'border-red-600' }}"
+                         data-attr:disabled="!$_showCoupon"
+                         {{ show == 'false' ? 'disabled' }}
                   />
                   <div class="mt-2">
-                    <button class="coupon-apply button button--small" x-on:click.prevent="show = false">
+                    <button class="coupon-apply button button--small" data-on:click__prevent="$_showCoupon = false">
                       {{- 'Cancel'|t -}}
                     </button>
                     <button class="coupon-apply button submit button--small" type="submit" name="apply">
@@ -52,7 +51,7 @@
               {% include '_includes/components/forms/errorList' with {
                 errors: order.getErrors('couponCode')
               } %}
-            </template>
+            </div>
           {% endif %}
         </div>
       </div>

@@ -51,7 +51,6 @@
     background-color: rgba(255, 255, 255, .75);
 }
 
-.spinner-overlay.htmx-request,
 .spinner-overlay.spinner-overlay--show {
     @apply flex;
 }

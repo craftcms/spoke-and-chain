@@ -6,6 +6,7 @@
 }).all() %}
 
 {# Output #}
+<div id="subscription-history" data-on:refresh="{{ datastar.get(_self) }}" data-indicator="_subscriptionHistoryLoading">
 {% if subscriptionHistory|length %}
   <!-- Template: {{ _self }}.twig -->
   <div class="container py-8">
@@ -65,3 +66,4 @@
     </div>
   </div>
 {% endif %}
+</div>

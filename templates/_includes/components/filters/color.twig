@@ -12,10 +12,6 @@
 {# Output #}
 {% if colors|length %}
   <div>
-    <input type="hidden" name="colors[]" value="">
-    <template x-for="color in colors">
-      <input type="hidden" name="colors[]" :value="color">
-    </template>
     {% if heading and showHeading %}
       <h3 class="uppercase text-xs text-gray-600">{{ heading }}</h3>
     {% endif %}
@@ -26,7 +22,7 @@
             id="color-filter-{{ colorCategory.id }}"
             class="{{ colorCategory.slug in selectedColors ? 'bg-gray-200' : '' }} flex items-center justify-between font-medium text-black hover:text-red-600 px-3 py-1 rounded"
             href="{{ urls[colorCategory.slug] ?? '' }}"
-            x-on:click.prevent="toggle('colors', '{{ colorCategory.slug }}', $event)"
+            data-on:click__prevent="$filter.colors = $filter.colors.includes('{{ colorCategory.slug }}') ? $filter.colors.filter(c => c != '{{ colorCategory.slug }}') : [...$filter.colors, '{{ colorCategory.slug }}']; el.dispatchEvent(new Event('refresh', { bubbles: true }))"
             role="checkbox"
             aria-controls="products-list"
           >

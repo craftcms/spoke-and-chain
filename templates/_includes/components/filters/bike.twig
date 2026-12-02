@@ -11,7 +11,6 @@
 {# Output #}
 {% if types|length %}
   <div>
-    <input class="filter" type="hidden" name="type" x-model="type">
     {% if heading %}
       <h3 class="uppercase text-xs text-gray-600">{{ heading }}</h3>
     {% endif %}
@@ -22,7 +21,7 @@
             id="bike-type-filter-{{ bikeCategory.id }}"
             class="flex items-center font-medium text-black hover:bg-gray-200 block px-3 py-1 rounded {{ selected == bikeCategory.slug ? 'bg-gray-300' : '' }}"
             href="{{ urls[bikeCategory.slug] ?? '' }}"
-            x-on:click.prevent="setType('{{ bikeCategory.slug }}', $event)"
+            data-on:click__prevent="$filter.type = $filter.type == '{{ bikeCategory.slug }}' ? '' : '{{ bikeCategory.slug }}'; el.dispatchEvent(new Event('refresh', { bubbles: true }))"
             role="radio"
             aria-controls="products-list"
           >

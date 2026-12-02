@@ -5,10 +5,11 @@
  * @license https://craftcms.github.io/license/
  */
 
-namespace sprig\components;
+namespace modules;
 
 use Craft;
 use craft\base\ElementInterface;
+use craft\base\Model;
 use craft\commerce\elements\db\ProductQuery;
 use craft\commerce\elements\Product;
 use craft\elements\Category;
@@ -17,12 +18,12 @@ use craft\elements\Entry;
 use craft\helpers\ArrayHelper;
 use craft\helpers\StringHelper;
 use craft\helpers\UrlHelper;
-use putyourlightson\sprig\base\Component;
 
 /**
  * Class ProductFilter
  *
- * @package sprig\components
+ * Filters the bikes on the /bikes pages.
+ *
  * @property-read ElementInterface[] $products
  * @property-read array[] $filterUrlsByType
  * @property-read Category[]|null|array $materialFilters
@@ -34,12 +35,12 @@ use putyourlightson\sprig\base\Component;
  * @property-read int $productCount
  * @property-read void $types
  */
-class ProductFilter extends Component
+class ProductFilter extends Model
 {
     /**
      * @var string|null
      */
-    public ?string $type;
+    public ?string $type = null;
 
     /**
      * @var array|string
@@ -65,26 +66,6 @@ class ProductFilter extends Component
      * @var string
      */
     public string $sort = '';
-
-    /**
-     * @var string
-     */
-    public string $currentPushUrl = '';
-
-    /**
-     * @var bool
-     */
-    public bool $saveState = true;
-
-    /**
-     * @var string|int
-     */
-    public string|int|null $elementId = null;
-
-    /**
-     * @inheritdoc
-     */
-    protected ?string $_template = '_includes/components/filters/filter';
 
     /**
      * @var null|array
@@ -135,53 +116,6 @@ class ProductFilter extends Component
             $this->materials = array_filter($this->materials);
             array_walk($this->materials, fn($c) => StringHelper::escape($c));
         }
-    }
-
-    /**
-     * @inheritdoc
-     */
-    protected function defineRules(): array
-    {
-        $rules = parent::defineRules();
-
-        $rules[] = [
-            [
-                'type',
-                'colors',
-                'materials',
-                'maxPrice',
-                'minPrice',
-                'sort',
-                'currentPushUrl',
-                'saveState',
-                'elementId',
-            ], 'safe'
-        ];
-
-        return $rules;
-    }
-
-    /**
-     * @inheritdoc
-     */
-    public function attributes(): array
-    {
-        $attributes = parent::attributes();
-
-        $attributes[] = 'colorFilters';
-        $attributes[] = 'filterCount';
-        $attributes[] = 'filterUrlsByType';
-        $attributes[] = 'isAllBikes';
-        $attributes[] = 'materialFilters';
-        $attributes[] = 'maxPrice';
-        $attributes[] = 'minPrice';
-        $attributes[] = 'productCount';
-        $attributes[] = 'products';
-        $attributes[] = 'pushUrl';
-        $attributes[] = 'sortOptions';
-        $attributes[] = 'types';
-
-        return $attributes;
     }
 
     /**
