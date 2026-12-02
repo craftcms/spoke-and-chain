@@ -1,4 +1,4 @@
-dateModified: 1774918058
+dateModified: 1796241735
 elementSources:
   craft\elements\Asset:
     -
@@ -205,27 +205,22 @@ plugins:
     edition: standard
     enabled: true
     schemaVersion: '2.0'
+  ckeditor:
+    edition: standard
+    enabled: true
+    schemaVersion: 5.6.0.0
   commerce:
     edition: pro
     enabled: true
     licenseKey: SI24H20R5SQCC22FZMXL94F7
-    schemaVersion: 5.6.1.1
-  default-dashboard:
-    edition: standard
-    enabled: true
-    schemaVersion: 1.0.0
-    settings:
-      excludeAdmin: ''
-      logErrors: false
-      logInfo: false
-      override: ''
-      userDashboard: '1'
+    schemaVersion: 5.7.0.0
   freeform:
     edition: pro
     enabled: true
     licenseKey: 5MSLVVCLNO91XX5P8MBVKF1N
-    schemaVersion: 5.15.1
+    schemaVersion: 5.19.1
     settings:
+      activityMode: minimal
       ajaxByDefault: false
       alertNotificationRecipients: ''
       autoScroll: true
@@ -305,19 +300,6 @@ plugins:
       twigInHtml: true
       twigInHtmlIsolatedMode: true
       updateSearchIndexes: '1'
-  guide:
-    edition: lite
-    enabled: true
-    schemaVersion: 2.0.0
-    settings:
-      assetVolume: 994a420b-cb3e-4813-be6a-dd7ac7f55c6b # Images
-      clientName: ''
-      myCompanyName: ''
-      templatePath: _guide
-  redactor:
-    edition: standard
-    enabled: true
-    schemaVersion: 2.3.0
   seomatic:
     edition: standard
     enabled: true
@@ -389,5 +371,5 @@ system:
   live: true
   name: 'Spoke & Chain'
   retryDuration: null
-  schemaVersion: 5.9.0.8
+  schemaVersion: 5.12.0.2
   timeZone: America/Los_Angeles

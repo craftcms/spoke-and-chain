@@ -7,4 +7,4 @@ settings:
   maxStars: 5
 translationKeyFormat: null
 translationMethod: none
-type: oberon\starfield\fields\StarField
+type: redboer\starfield\fields\StarField

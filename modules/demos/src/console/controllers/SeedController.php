@@ -127,9 +127,9 @@ class SeedController extends Controller
     private ?Collection $_orderStatuses = null;
 
     /**
-     * @var DateTime|null
+     * @var DateTime
      */
-    private ?DateTime $_startDate;
+    private DateTime $_startDate;
 
     /**
      * @var Store|null

@@ -1,0 +1,229 @@
+#!/usr/bin/env bash
+# Prepares an Amp orb to run this project without DDEV.
+#
+# Tool versions are read from DDEV's config, so updating it keeps orbs in sync:
+#   - PHP:      php_version in .ddev/config.yaml
+#   - MySQL:    database.version in .ddev/config.yaml (8.4; repo.mysql.com has no 8.0 for Debian 13)
+#   - Composer: composer_version in .ddev/config.yaml
+#   - Node.js:  nodejs_version in .ddev/config.yaml (.nvmrc should match its major version)
+#
+# MySQL runs as the `mysql` service in .amp/services.yaml, from a data directory
+# owned by this user. Setup starts it briefly to restore seed.sql, then stops it.
+set -euo pipefail
+
+repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$repo_root"
+
+step() {
+  printf '\n==> %s\n' "$*"
+  step_started=$SECONDS
+}
+done_step() { printf '    (%ss)\n' "$((SECONDS - step_started))"; }
+
+# Reads a top-level scalar, or a scalar nested one level under a top-level key.
+ddev_value() {
+  local parent="$1" key="$2"
+  awk -v parent="$parent" -v key="$key" '
+    /^[^[:space:]#]/ { in_parent = (parent != "" && $0 ~ "^" parent ":") }
+    {
+      if (parent == "" && $0 ~ "^" key ":") found = 1
+      else if (parent != "" && in_parent && $0 ~ "^[[:space:]]+" key ":") found = 1
+      else next
+      sub(/^[^:]*:[[:space:]]*/, ""); sub(/[[:space:]]+#.*$/, ""); gsub(/["\047[:space:]]/, "")
+      print; exit
+    }' .ddev/config.yaml
+}
+
+php_version="$(ddev_value "" php_version)"
+db_type="$(ddev_value database type)"
+mysql_version="$(ddev_value database version)"
+composer_version="$(ddev_value "" composer_version)"
+node_version="$(ddev_value "" nodejs_version)"
+
+case "$db_type:$mysql_version" in
+  mysql:8.4) mysql_component=mysql-8.4-lts ;;
+  *) echo "This setup supports MySQL 8.4; .ddev/config.yaml has '$db_type $mysql_version'" >&2; exit 1 ;;
+esac
+echo "PHP $php_version, MySQL $mysql_version, Composer ${composer_version:-2}, Node.js $node_version"
+
+export DEBIAN_FRONTEND=noninteractive
+codename="$(. /etc/os-release && echo "$VERSION_CODENAME")"
+
+# --- System packages: PHP from packages.sury.org, MySQL from repo.mysql.com ---
+step "System packages"
+packages=(mysql-community-server-core mysql-community-client git-lfs jq unzip fonts-noto-core
+  # Cypress
+  xvfb libgtk-3-0t64 libgbm1 libnss3 libxss1 libasound2t64 libxtst6 xauth)
+for ext in cli bcmath curl gd intl mbstring mysql soap xml zip; do
+  packages+=("php${php_version}-${ext}")
+done
+
+missing=()
+for pkg in "${packages[@]}"; do
+  dpkg-query -W -f='${Status}' "$pkg" 2>/dev/null | grep -q 'install ok installed' || missing+=("$pkg")
+done
+
+if ((${#missing[@]})); then
+  echo "Installing: ${missing[*]}"
+  if [[ ! -f /etc/apt/sources.list.d/php-sury.list ]]; then
+    sudo curl -fsSL --compressed -o /usr/share/keyrings/php-sury.gpg https://packages.sury.org/php/apt.gpg
+    echo "deb [signed-by=/usr/share/keyrings/php-sury.gpg] https://packages.sury.org/php/ ${codename} main" |
+      sudo tee /etc/apt/sources.list.d/php-sury.list >/dev/null
+  fi
+  mysql_list="deb [signed-by=/usr/share/keyrings/mysql.gpg] https://repo.mysql.com/apt/debian/ ${codename} ${mysql_component}"
+  if [[ "$(cat /etc/apt/sources.list.d/mysql.list 2>/dev/null)" != "$mysql_list" ]]; then
+    curl -fsSL --compressed https://repo.mysql.com/RPM-GPG-KEY-mysql-2025 |
+      sudo gpg --dearmor --yes -o /usr/share/keyrings/mysql.gpg
+    echo "$mysql_list" | sudo tee /etc/apt/sources.list.d/mysql.list >/dev/null
+  fi
+  sudo apt-get update -qq
+  sudo apt-get install -y -qq --no-install-recommends "${missing[@]}"
+fi
+
+# So the control panel's system-ui font stack resolves to Noto Sans in the orb's browser.
+sudo dpkg-reconfigure fontconfig-config
+sudo dpkg-reconfigure fontconfig
+sudo update-alternatives --quiet --set php "/usr/bin/php${php_version}"
+done_step
+
+# --- Composer ---
+step "Composer"
+composer_version="${composer_version:-2}"
+if [[ ! "$(composer --version 2>/dev/null)" =~ version\ ${composer_version}\. ]]; then
+  sudo curl -fsSL --compressed -o /usr/local/bin/composer \
+    "https://getcomposer.org/download/latest-${composer_version}.x/composer.phar"
+  sudo chmod +x /usr/local/bin/composer
+fi
+composer --version
+done_step
+
+# --- Node.js, scoped to this repository so other tools keep the orb's default Node ---
+step "Node.js"
+node_root=/usr/local/lib/nodejs-ddev
+node_resolved="$(curl -fsSL --compressed https://nodejs.org/dist/index.json | jq -r --arg v "${node_version#v}" '
+  [.[] | select(.version | test("^v[0-9]+[.][0-9]+[.][0-9]+$")) | select(
+    if $v == "latest" then true
+    elif $v == "lts" then .lts != false
+    else .version == "v\($v)" or (.version | startswith("v\($v).")) end
+  )][0].version // empty')"
+if [[ -z "$node_resolved" ]]; then
+  echo "No Node.js release matches nodejs_version '$node_version'" >&2
+  exit 1
+fi
+node_tarball="node-${node_resolved}-linux-x64.tar.xz"
+node_dir="$node_root/${node_tarball%.tar.xz}"
+if [[ ! -x "$node_dir/bin/node" ]]; then
+  sudo mkdir -p "$node_root"
+  curl -fsSL "https://nodejs.org/dist/${node_resolved}/${node_tarball}" | sudo tar -xJ -C "$node_root"
+fi
+sudo ln -sfn "$node_dir" "$node_root/current"
+
+profile_marker="# craftcms-spokeandchain: Node.js from .ddev/config.yaml"
+if ! grep -Fqx "$profile_marker" "$HOME/.bash_profile" 2>/dev/null; then
+  cat >> "$HOME/.bash_profile" <<EOF
+
+$profile_marker
+case "\$PWD" in
+  "$repo_root"|"$repo_root"/*) export PATH="$node_root/current/bin:\$PATH" ;;
+esac
+EOF
+fi
+export PATH="$node_root/current/bin:$PATH"
+echo "node $(node --version), npm $(npm --version)"
+done_step
+
+# --- Craft environment ---
+step "Craft .env"
+if [[ ! -f .env ]]; then
+  # PRIMARY_SITE_URL and DEFAULT_SITE_URL are left out on purpose: the web
+  # service sets them to the thread's portal URL at runtime (see .amp/services.yaml).
+  cat > .env <<'EOF'
+CRAFT_ENVIRONMENT=dev
+CRAFT_SECURITY_KEY=
+
+CRAFT_DB_DRIVER=mysql
+CRAFT_DB_SERVER=127.0.0.1
+CRAFT_DB_PORT=3306
+CRAFT_DB_DATABASE=db
+CRAFT_DB_USER=db
+CRAFT_DB_PASSWORD=db
+
+SMTP_HOST=127.0.0.1
+SMTP_PORT=1025
+EOF
+fi
+if grep -q '^CRAFT_SECURITY_KEY=$' .env; then
+  security_key="$(php -r 'echo bin2hex(random_bytes(16));')"
+  sed -i "s/^CRAFT_SECURITY_KEY=\$/CRAFT_SECURITY_KEY=${security_key}/" .env
+fi
+done_step
+
+step "Composer dependencies"
+composer install --no-interaction --no-progress
+done_step
+
+step "npm dependencies"
+npm ci --no-audit --no-fund --no-update-notifier --loglevel=error
+# Cypress finds Chrome for Testing as `chrome` on PATH; use the copy agent-browser installed.
+orb_chrome="$(ls -d "$HOME"/.agent-browser/browsers/chrome-*/chrome 2>/dev/null | sort -V | tail -n 1)"
+if [[ -n "$orb_chrome" ]]; then
+  sudo ln -sfn "$orb_chrome" /usr/local/bin/chrome
+fi
+done_step
+
+# --- MySQL, tuned for speed over durability ---
+step "MySQL"
+mysql_root="$HOME/.local/share/spoke-and-chain"
+mysql_cnf="$mysql_root/my.cnf"
+mkdir -p "$mysql_root"
+# The `mysql` service in .amp/services.yaml starts mysqld with this file.
+cat > "$mysql_cnf" <<EOF
+[mysqld]
+datadir=$mysql_root/mysql
+log-error=$mysql_root/mysqld.log
+socket=/tmp/mysql-spoke.sock
+bind-address=127.0.0.1
+port=3306
+mysqlx=OFF
+secure-file-priv=
+skip-log-bin
+innodb-flush-log-at-trx-commit=0
+innodb-doublewrite=OFF
+
+[client]
+socket=/tmp/mysql-spoke.sock
+user=root
+EOF
+if [[ ! -d "$mysql_root/mysql/mysql" ]]; then
+  /usr/sbin/mysqld --defaults-file="$mysql_cnf" --initialize-insecure
+fi
+/usr/sbin/mysqld --defaults-file="$mysql_cnf" &
+mysqld_pid=$!
+trap 'mysqladmin --defaults-file="$mysql_cnf" shutdown 2>/dev/null || true; wait "$mysqld_pid" 2>/dev/null || true' EXIT
+until mysqladmin --defaults-file="$mysql_cnf" ping --silent 2>/dev/null; do
+  kill -0 "$mysqld_pid" || { cat "$mysql_root/mysqld.log"; exit 1; }
+  sleep 0.5
+done
+# Same credentials DDEV uses.
+mysql --defaults-file="$mysql_cnf" <<'SQL'
+CREATE DATABASE IF NOT EXISTS db;
+CREATE USER IF NOT EXISTS 'db'@'%' IDENTIFIED BY 'db';
+GRANT ALL ON db.* TO 'db'@'%';
+SQL
+done_step
+
+step "Database seed"
+git lfs install --local >/dev/null
+git lfs pull --include=seed.sql
+if [[ -z "$(mysql --defaults-file="$mysql_cnf" -N -e "SHOW TABLES FROM db LIKE 'info'")" ]]; then
+  mysql --defaults-file="$mysql_cnf" db < seed.sql
+fi
+php craft up --interactive=0
+done_step
+
+# The seeded admin's password isn't public, so add a local one (see AGENTS.md).
+step "Control panel admin"
+if ! php craft users/list-admins | grep -Fq 'admin@example.com'; then
+  php craft users/create --email=admin@example.com --password=password --admin=1 --interactive=0
+fi
+done_step

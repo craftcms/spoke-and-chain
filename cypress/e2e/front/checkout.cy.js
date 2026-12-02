@@ -24,6 +24,11 @@ sizes.forEach((size) => {
                 .contains('Check Out')
                 .click();
 
+            // Review the cart
+            cy.get('form#cart a.button.submit')
+                .contains('Checkout')
+                .click();
+
             // Checkout as guest
             cy.get('#guest-checkout button[type=submit]')
                 .contains('Continue as Guest');

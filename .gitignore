@@ -7,10 +7,9 @@
 !seed.sql
 /web/cpresources
 
-# Elastic Beanstalk Files
-.elasticbeanstalk/*
-!.elasticbeanstalk/*.cfg.yml
-!.elasticbeanstalk/*.global.yml
-
 # Cypress
-/cypress.config.js
+/cypress/screenshots
+/cypress/videos
+
+# Amp orbs
+/.amp/portals/

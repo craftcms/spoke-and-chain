@@ -18,7 +18,7 @@ jobs:
     strategy:
       matrix:
         operating-system: [ 'ubuntu-latest' ]
-        php-versions: [ 8.2 ]
+        php-versions: [ 8.5 ]
 
     name: PHP ${{ matrix.php-versions }}
     env:
