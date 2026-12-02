@@ -166,7 +166,7 @@ class SeedController extends Controller
         $this->_startDate = $startDate->sub($interval);
 
         $this->_faker = \Faker\Factory::create();
-        $this->_store = Plugin::getInstance()->getStore()->getStore();
+        $this->_store = Plugin::getInstance()->getStores()->getCurrentStore();
     }
 
     /**
@@ -611,7 +611,10 @@ class SeedController extends Controller
             $product = $this->_getRandomProduct();
             // Weight the qty in favour of 1 item
             $qty = random_int(0, 9) < 8 ? 1 : 2;
-            $lineItems[] = Plugin::getInstance()->getLineItems()->createLineItem($order, $product->getDefaultVariant()->id, [], $qty);
+            $lineItems[] = Plugin::getInstance()->getLineItems()->create($order, [
+                'purchasableId' => $product->getDefaultVariant()->id,
+                'qty' => $qty,
+            ]);
         }
 
         $order->setLineItems($lineItems);

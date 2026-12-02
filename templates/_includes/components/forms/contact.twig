@@ -18,10 +18,10 @@
         {% endif %}
 
         {% for row in form %}
-          <div class="{{ form.customAttributes.rowClass }}">
+          <div>
             {% for field in row %}
               {% set fieldName = 'input-' ~ loop.parent.loop.index ~ '-' ~ loop.index %}
-              <div class="{{ form.customAttributes.columnClass }} pt-4"{{ field.rulesHtmlData }}>
+              <div class="pt-4"{{ field.rulesHtmlData }}>
                 <label for="{{ fieldName }}">{{ field.label }}</label>
                 {{ field.renderInput({ handle: fieldName, class: field.errors|length ? 'border-red-600' : '' , errorClass: 'hidden' }) }}
                 {% include '_includes/components/forms/errorList' with { errors: field.errors } only %}
