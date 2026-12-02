@@ -1,0 +1,34 @@
+/*
+ * An optional control panel tweak for the reviews’ Stars field, a built-in Button Group.
+ * Every star up to the selected one is highlighted, so the buttons read as a rating.
+ * Remove this file and StarRatingAsset, and the field falls back to a regular button group.
+ */
+.field[data-attribute="stars"] .btngroup {
+    gap: 2px;
+}
+
+.field[data-attribute="stars"] .btngroup .btn {
+    background: none;
+    color: #64748b;
+    font-size: 20px;
+    padding: 4px 6px;
+}
+
+/* Keep Craft’s focus ring, which is also a box shadow. */
+.field[data-attribute="stars"] .btngroup .btn:not(:focus-visible) {
+    box-shadow: none;
+}
+
+/* The first option is “0 stars”. */
+.field[data-attribute="stars"] .btngroup .btn:first-child {
+    font-size: 14px;
+}
+
+.field[data-attribute="stars"] .btngroup .btn:not(:first-child):has(~ .btn[aria-pressed="true"]),
+.field[data-attribute="stars"] .btngroup .btn:not(:first-child)[aria-pressed="true"] {
+    color: #a16207;
+}
+
+.field[data-attribute="stars"] .btngroup .btn:first-child[aria-pressed="true"] {
+    color: #1e293b;
+}

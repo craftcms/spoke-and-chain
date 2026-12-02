@@ -28,7 +28,6 @@
     "fakerphp/faker": "^1",
     "nystudio107/craft-seomatic": "^5",
     "nystudio107/craft-twigpack": "^5",
-    "oberon/starfield": "^3",
     "putyourlightson/craft-sprig": "^3",
     "solspace/craft-freeform": "^5",
     "vlucas/phpdotenv": "^5"
