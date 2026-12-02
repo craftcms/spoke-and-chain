@@ -21,10 +21,10 @@ Spoke & Chain shows core Craft CMS features and a fully-configured Craft Commerc
 
 - [Craft CMS 5](https://craftcms.com/docs/5.x/)
 - [Craft Commerce 5](https://craftcms.com/docs/commerce/5.x/)
-- PostgreSQL (13+) / MySQL (8.0.17++)
-- PHP (8.2+), built on the [Yii 2 framework](https://www.yiiframework.com/)
+- MySQL 8.4
+- PHP 8.5, built on the [Yii 2 framework](https://www.yiiframework.com/)
 - Native Twig templates with reactive [Sprig](https://plugins.craftcms.com/sprig) components
-- [Node](https://nodejs.org/en/) (12+) / [npm](https://www.npmjs.com/) (6+), managing and building front end resources
+- [Node.js](https://nodejs.org/en/) 24 and [npm](https://www.npmjs.com/), managing and building front end resources
 
 ### Front End Dependencies
 
@@ -73,11 +73,11 @@ If you’d like to get Spoke & Chain running in a local environment, we recommen
    ddev craft users/create --admin
    ```
 
-> 💡 If you’re using a different local environment, see Craft’s [Server Requirements](https://craftcms.com/docs/4.x/requirements.html) and [Installation Instructions](https://craftcms.com/docs/4.x/installation.html).
+> 💡 If you’re using a different local environment, see Craft’s [Server Requirements](https://craftcms.com/docs/5.x/requirements.html) and [Installation Instructions](https://craftcms.com/docs/5.x/install.html).
 
 ### Front End
 
-Run `npm ci` with node 12. (If you’ve installed [nvm](https://github.com/nvm-sh/nvm) run `nvm use`, then `npm ci`.)
+Run `npm ci` with Node.js 24. (If you’ve installed [nvm](https://github.com/nvm-sh/nvm), run `nvm use`, then `npm ci`. DDEV users can run `ddev npm ci`.)
 
 If you’ve chosen a different environment setup, make sure your `.env` is configured for it. These environment variables are specifically used by `webpack-dev-server`:
 
@@ -121,21 +121,44 @@ Classes actively being used should be detected automatically, but you can encour
 
 If you can’t avoid programmatic concatenation, use Tailwind’s [safelist](https://tailwindcss.com/docs/optimizing-for-production#safelisting-specific-classes) option in `tailwind.config.js`.
 
+### Updating the seed
+
+The demo installs from `seed.sql` (stored with [Git LFS](https://git-lfs.com)). To change the content, content model, or Craft version that it ships with, start from a fresh import, make your changes, and write the database back to `seed.sql`:
+
+```sh
+ddev import-db --file=seed.sql
+ddev craft up
+# Make your changes, then:
+ddev craft db/backup seed.sql --overwrite
+```
+
+Commit `seed.sql` with the project config it matches.
+
 ### Testing
 
 Cypress tests cover multiple parts of the website:
 
 - **control panel** – make sure the content structure is properly defined.
 - **front end** – check that the website’s different sections work as expected.
-- **accessibility** – evaluate the website for WCAG 2.0 compliance.
+- **accessibility** – audit pages with [Lighthouse](https://developer.chrome.com/docs/lighthouse), which fails a page that scores below 90 for accessibility.
 
-Set the environment variables Cypress needs to run by copying `cypress.example.json` to `cypress.json` and adjusting it:
+The tests run against `https://spokeandchain.ddev.site/` and sign in to the control panel as `admin@example.com` with the password `password`. Create that user, or override any of these with environment variables:
 
 ```sh
-cp cypress.config.example.js cypress.config.js
+ddev craft users/create --admin --email=admin@example.com --password=password
 ```
 
-Open the Cypress Test Runner from the project root:
+```sh
+CYPRESS_BASE_URL=https://example.test/ CYPRESS_CP_LOGIN=me@example.com CYPRESS_CP_PASSWORD=secret npx cypress run
+```
+
+Run the tests in Chrome, which the accessibility tests need (other browsers skip them):
+
+```sh
+npx cypress run --browser chrome
+```
+
+Open the Cypress app from the project root:
 
 ```sh
 npx cypress open
@@ -144,7 +167,7 @@ npx cypress open
 Run accessibility tests only:
 
 ```sh
-npx cypress run --spec "cypress/e2e/front/a11y/*.cy.js"
+npx cypress run --browser chrome --spec "cypress/e2e/front/a11y/*.cy.js"
 ```
 
 ## License

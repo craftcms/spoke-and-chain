@@ -23,54 +23,48 @@
 //
 // -- This will overwrite an existing command --
 // Cypress.Commands.overwrite("visit", (originalFn, url, options) => { ... })
-import 'cypress-audit/commands'
-
 Cypress.Commands.add("cpVisit", (url, options) => {
-    cy.visit('/' + Cypress.env('CP_TRIGGER') + url, options)
+    cy.visit('/' + Cypress.expose('CP_TRIGGER') + url, options)
 })
 
-Cypress.Commands.add("cpLogin", (loginName, password) => {
-    if (!loginName) {
-        loginName = Cypress.env('CP_LOGIN')
-    }
+// Craft rate-limits login requests (10 a minute from one IP by default),
+// so each session is created once and restored for later tests.
+Cypress.Commands.add("cpLogin", () => {
+    cy.session('cpLogin', () => {
+        cy.env(['CP_LOGIN', 'CP_PASSWORD']).then(({CP_LOGIN, CP_PASSWORD}) => {
+            cy.cpVisit('/login')
 
-    if (!password) {
-        password = Cypress.env('CP_PASSWORD')
-    }
-
-    cy.cpVisit('/')
-
-    cy.get('input[name=username]').type(loginName);
-    cy.get('input[name=password]').type(password);
-    cy.get('#login-form').submit();
-    cy.cpVisit('/dashboard')
+            // The login page also has a hidden username field for resetting passwords.
+            cy.get('input[name=username]:visible').type(CP_LOGIN);
+            cy.get('input[name=password]:visible').type(CP_PASSWORD, {log: false});
+            cy.contains('button', 'Sign in').click();
+            cy.location('pathname').should('not.contain', '/login')
+        })
+    }, {cacheAcrossSpecs: true})
 })
 
-Cypress.Commands.add("login", (loginName, password) => {
-    if (!loginName) {
-        loginName = Cypress.env('CP_LOGIN')
-    }
+Cypress.Commands.add("login", () => {
+    cy.session('login', () => {
+        cy.env(['CP_LOGIN', 'CP_PASSWORD']).then(({CP_LOGIN, CP_PASSWORD}) => {
+            cy.visit('/account/login')
 
-    if (!password) {
-        password = Cypress.env('CP_PASSWORD')
-    }
-
-    cy.visit('/account/login')
-
-    cy.get('input[name=loginName]').type(loginName);
-    cy.get('input[name=password]').type(password);
-    cy.get('#login-form').submit();
+            cy.get('input[name=loginName]').type(CP_LOGIN);
+            cy.get('input[name=password]').type(CP_PASSWORD, {log: false});
+            cy.get('#login-form').submit();
+            cy.location('pathname').should('not.contain', '/login')
+        })
+    }, {cacheAcrossSpecs: true})
     cy.visit('/')
 })
 
 Cypress.Commands.add("runAudit", () => {
-    if(Cypress.env('ENABLE_LIGHTHOUSE')) {
-        cy.lighthouse(Cypress.env('LIGHTHOUSE_OPTIONS'))
-    }
+    const thresholds = Cypress.expose('LIGHTHOUSE_THRESHOLDS')
 
-    if(Cypress.env('ENABLE_PA11Y')) {
-        cy.pa11y(Cypress.env('PA11Y_OPTIONS'));
-    }
+    cy.url()
+        .then((url) => cy.task('lighthouse', {url, thresholds}, {timeout: 120000}))
+        .then((failures) => {
+            expect(failures.join('; '), 'Lighthouse scores below their thresholds').to.equal('')
+        })
 })
 
 Cypress.Commands.add("setViewportSize", (size) => {

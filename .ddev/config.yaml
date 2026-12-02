@@ -1,18 +1,18 @@
 name: spoke-and-chain
 type: craftcms
 docroot: web
-php_version: "8.2"
+php_version: "8.5"
 webserver_type: nginx-fpm
 xdebug_enabled: false
 additional_hostnames: []
 additional_fqdns: []
 database:
     type: mysql
-    version: "8.0"
+    version: "8.4"
 use_dns_when_possible: true
 composer_version: "2"
 web_environment: []
-nodejs_version: "12"
+nodejs_version: "24"
 
 # Key features of DDEV's config.yaml:
 

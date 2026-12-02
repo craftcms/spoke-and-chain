@@ -1,9 +1,11 @@
 defaultPlacement: end
 enableVersioning: true
 entryTypes:
-  - 68e89100-65f8-4cef-9eee-a07652f3e68a # PDFs
+  -
+    uid: 68e89100-65f8-4cef-9eee-a07652f3e68a # PDFs
 handle: pdfs
 maxAuthors: 1
+minAuthors: 1
 name: PDFs
 propagationMethod: all
 siteSettings:

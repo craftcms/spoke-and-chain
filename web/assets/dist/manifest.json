@@ -1,10 +1,6 @@
 {
-  "app.js": "/assets/dist/js/app.790f6e0425ad94186633.js",
-  "app.js.map": "/assets/dist/js/app.790f6e0425ad94186633.js.map",
-  "styles.css": "/assets/dist/css/styles.b0f0183246b2b3a6fc2c.css",
-  "styles.js": "/assets/dist/js/styles.b0f0183246b2b3a6fc2c.js",
-  "styles.js.map": "/assets/dist/js/styles.b0f0183246b2b3a6fc2c.js.map",
-  "css/styles.b0f0183246b2b3a6fc2c.css.map": "/assets/dist/css/styles.b0f0183246b2b3a6fc2c.css.map",
-  "js/app.790f6e0425ad94186633.js.LICENSE.txt": "/assets/dist/js/app.790f6e0425ad94186633.js.LICENSE.txt",
-  "js/styles.b0f0183246b2b3a6fc2c.js.LICENSE.txt": "/assets/dist/js/styles.b0f0183246b2b3a6fc2c.js.LICENSE.txt"
+  "app.css": "/assets/dist/css/app.a80d207a0e13eb8a6565.css",
+  "app.js": "/assets/dist/js/app.00cca610432941f05cf3.js",
+  "app.css.map": "/assets/dist/css/app.a80d207a0e13eb8a6565.css.map",
+  "app.js.map": "/assets/dist/js/app.00cca610432941f05cf3.js.map"
 }

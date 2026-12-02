@@ -1,0 +1,18 @@
+services:
+  mysql:
+    # .agents/setup writes this config and initializes the data directory.
+    command: /usr/sbin/mysqld --defaults-file="$HOME/.local/share/spoke-and-chain/my.cnf"
+    port: 3306
+  web:
+    # Craft builds absolute URLs from DEFAULT_SITE_URL (the site's base URL and
+    # the @web alias), so point it at this thread's portal.
+    command: DEFAULT_SITE_URL="$PUBLIC_URL" php craft serve "0.0.0.0:$PORT"
+    env:
+      PHP_CLI_SERVER_WORKERS: "4"
+    health: /actions/app/health-check
+    portal:
+      title: Spoke & Chain
+    portals:
+      - url: /admin
+        title: Control panel
+        description: Sign in with admin@example.com / password.

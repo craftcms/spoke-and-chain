@@ -6,19 +6,41 @@ searchable: true
 settings:
   availableTransforms: '*'
   availableVolumes: '*'
-  configSelectionMode: choose
   defaultTransform: ''
-  manualConfig: ''
+  enableSourceEditingForNonAdmins: false
+  headingLevels:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+  options:
+    code:
+      indentSequence: '    '
+    htmlSupport:
+      allow:
+        -
+          attributes: true
+          classes: true
   purifierConfig: null
   purifyHtml: true
-  redactorConfig: null
-  removeEmptyTags: true
-  removeInlineStyles: true
-  removeNbsp: true
-  showHtmlButtonForNonAdmins: false
   showUnpermittedFiles: false
   showUnpermittedVolumes: false
-  uiMode: enlarged
+  toolbar:
+    - sourceEditing
+    - '|'
+    - heading
+    - '|'
+    - blockQuote
+    - codeBlock
+    - bold
+    - italic
+    - strikethrough
+    - bulletedList
+    - numberedList
+    - insertImage
+    - link
 translationKeyFormat: null
 translationMethod: none
-type: craft\redactor\Field
+type: craft\ckeditor\Field

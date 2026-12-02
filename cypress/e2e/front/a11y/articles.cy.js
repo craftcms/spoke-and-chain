@@ -1,11 +1,13 @@
-describe('Articles', () => {
+const browser = require('../../../lighthouse-browsers')
+
+describe('Articles', {browser}, () => {
     it("should pass the audits", function () {
         cy.visit('/articles')
         cy.runAudit()
     })
 })
 
-describe('Articles → Article', () => {
+describe('Articles → Article', {browser}, () => {
     it("should pass the audits", function () {
         cy.visit('/articles')
 

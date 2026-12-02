@@ -65,6 +65,7 @@ fieldLayouts:
 fs: $FS_HANDLE
 handle: images
 name: Images
+propagationMethod: custom
 sortOrder: 1
 subpath: ''
 titleTranslationKeyFormat: null

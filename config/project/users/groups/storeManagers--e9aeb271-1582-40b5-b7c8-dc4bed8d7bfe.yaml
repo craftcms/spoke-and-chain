@@ -224,3 +224,7 @@ permissions:
   - 'changeauthorforpeerentries:220feec1-8cc9-4f3e-82da-73c748d0ae0b' # PDFs
   - 'changeauthorforpeerentries:97a0491d-814e-4172-811d-51096a86e67d' # Plans
   - 'changeauthorforpeerentries:32faa6bc-a330-408a-b37a-4e8bde606b43' # Reviews
+  - 'commerce-viewproducttype:03450688-d7c8-4bc8-bd13-fff95a960e2b' # Bike
+  - 'commerce-saveproducttype:03450688-d7c8-4bc8-bd13-fff95a960e2b' # Bike
+  - 'commerce-createproducttype:03450688-d7c8-4bc8-bd13-fff95a960e2b' # Bike
+  - 'commerce-deleteproducttype:03450688-d7c8-4bc8-bd13-fff95a960e2b' # Bike
