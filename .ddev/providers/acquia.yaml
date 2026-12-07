@@ -25,22 +25,26 @@
 # 5. Add the ACQUIA_ENVIRONMENT_ID environment variable to your project `.ddev/config.yaml`, for example:
 #    ```yaml
 #    web_environment:
-#        - ACQUIA_ENVIRONMENT_ID=project1.dev
+#        - ACQUIA_ENVIRONMENT_ID=yoursite.dev
 #    ```
-#    You can also do this with `ddev config --web-environment-add="ACQUIA_ENVIRONMENT_ID=project1.dev"`.
+#    You can also do this with `ddev config --web-environment-add="ACQUIA_ENVIRONMENT_ID=yoursite.dev"`.
 #
 #    On the Acquia Cloud Platform you can find this out by navigating to the environments page,
 #    clicking on the header and look for the "SSH URL" line.
-#    Eg. `project1.dev@cool-projects.acquia-sites.com` would have a project ID of `project1.dev`
+#    Eg. `yoursite.dev@cool-projects.acquia-sites.com` would have a project ID of `yoursite.dev`
 #
 # 6. `ddev restart`
 # 7. Use `ddev pull acquia` to pull the project database and files.
+#    To pull from a specific environment without permanently changing your project config, use `--environment`:
+#    `ddev pull acquia --environment="ACQUIA_ENVIRONMENT_ID=yoursite.dev"`
+#    or with multiple variables: `ddev pull acquia --environment="ACQUIA_ENVIRONMENT_ID=yoursite.dev,ACQUIA_API_KEY=xxxxxxxx,ACQUIA_API_SECRET=xxxxx"`
 # 8. Optionally use `ddev push acquia` to push local files and database to Acquia. Note that `ddev push` is a command that can potentially damage your production site, so this is not recommended.
 
 # Debugging: Use `ddev exec acli command` and `ddev exec acli auth:login`
 
-# Instead of setting the environment variables in configuration files, you can use
-# `ddev pull acquia --environment=ACQUIA_ENVIRONMENT_ID=yourproject.dev` for example
+info_command:
+  command: |
+    echo "${ACQUIA_ENVIRONMENT_ID}"
 
 auth_command:
   command: |
@@ -50,16 +54,13 @@ auth_command:
     ssh-add -l >/dev/null || ( echo "Please 'ddev auth ssh' before running this command." && exit 1 )
     acli -n auth:login -n --key="${ACQUIA_API_KEY}" --secret="${ACQUIA_API_SECRET}"
 
-db_pull_command:
+db_import_command:
   command: |
     set -eu -o pipefail
-    # xargs here just trims whitespace
-    # We could use an easier technique when https://github.com/acquia/cli/issues/1629 is resolved
-    # just using `acli pull:db ${ACQUIA_ENVIRONMENT_ID}`
     echo "Using ACQUIA_ENVIRONMENT_ID=${ACQUIA_ENVIRONMENT_ID}"
+    export ACLI_DB_HOST=db ACLI_DB_NAME=db ACLI_DB_USER=root ACLI_DB_PASSWORD=root
     set -x   # You can enable bash debugging output by uncommenting
-    db_dump=$(acli pull:db ${ACQUIA_ENVIRONMENT_ID} default --no-interaction --no-import | tail -2l | xargs |  sed 's/^.* //')
-    cp ${db_dump} /var/www/html/.ddev/.downloads/db.sql.gz
+    acli pull:db ${ACQUIA_ENVIRONMENT_ID} default --no-interaction
 
 files_import_command:
   command: |
@@ -67,7 +68,9 @@ files_import_command:
     set -eu -o pipefail
     acli -n pull:files ${ACQUIA_ENVIRONMENT_ID} default
 
-# push is a dangerous command. If not absolutely needed it's better to delete these lines.
+# push is very useful for non-production environments, but can be
+# very dangerous to production environments. If it is dangerous to your
+# workflow you can remove the lines below and remove the `ddev-generated` in this file
 db_push_command:
   command: |
     set -eu -o pipefail
