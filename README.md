@@ -67,7 +67,7 @@ If you’d like to get Spoke & Chain running in a local environment, we recommen
    ```sh
    ddev craft demos/seed
    ```
-   > ⚠️ The Craft site is offline by default, and the seeder turns it on when it’s finished. If you skip this step, you’ll need to manually bring the site online by navigating to **Settings** → **General Settings** and switching **System Status** to “Online”.
+   > The initial database has no orders, customers, or reviews. The seeder adds them, with random dates and content.
 8. Add a Craft account for yourself by following the prompts:
    ```sh
    ddev craft users/create --admin
@@ -129,8 +129,10 @@ The demo installs from `seed.sql` (stored with [Git LFS](https://git-lfs.com)). 
 ddev import-db --file=seed.sql
 ddev craft up
 # Make your changes, then:
-ddev craft db/backup seed.sql --overwrite
+ddev craft demos/seed/export
 ```
+
+`demos/seed/export` removes the orders, customers, reviews, and form submissions that `demos/seed` adds, along with revisions, trashed elements, pending jobs, and cached data, then writes `seed.sql`.
 
 Commit `seed.sql` with the project config it matches.
 
