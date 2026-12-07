@@ -26,7 +26,7 @@
       short: true,
     } only %}
   </div>
-  <div x-data="filter()" x-init='init({ type: "{{ type }}", colors: {{ colorsArray|json_encode|raw }}, materials: {{ materialsQuery|json_encode|raw }}, sort: "{{ sort }}", minPrice: "{{ minPrice }}", maxPrice: "{{ maxPrice }}"}, $nextTick)'
+  <div x-data="filter()" x-init='setup({ type: "{{ type }}", colors: {{ colorsArray|json_encode|raw }}, materials: {{ materialsQuery|json_encode|raw }}, sort: "{{ sort }}", minPrice: "{{ minPrice }}", maxPrice: "{{ maxPrice }}"}, $nextTick)'
       class="relative"
   >
     {{ sprig('ProductFilter',

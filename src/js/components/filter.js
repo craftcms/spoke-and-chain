@@ -22,7 +22,8 @@ window.filter = function() {
         saveState: true,
         focusElement: null,
 
-        init(state, $nextTick) {
+        // Not named init(), which Alpine 3 calls on its own without arguments.
+        setup(state, $nextTick) {
             let _this = this;
             this._nt = $nextTick;
             console.log(state);
@@ -44,8 +45,12 @@ window.filter = function() {
                 }
             });
 
-            htmx.on('htmx:afterSwap', function(event) {
+            // Not htmx.on(), which waits for a DOMContentLoaded event that has already fired when Alpine starts.
+            document.body.addEventListener('htmx:afterSwap', function(event) {
                 if (event.detail.target.getAttribute('id') == 'filter') {
+                    // Save the next filter change again after restoring one from history.
+                    _this.saveState = true;
+
                     _this._nt(function() {
                         var el = _this.focusElement ? document.querySelector('#' + _this.focusElement) : null;
                         // Re-focus the element that made the call.

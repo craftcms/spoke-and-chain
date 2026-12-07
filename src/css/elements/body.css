@@ -11,5 +11,5 @@ body {
 :focus,
 button:focus {
   outline: 3px transparent;
-  @apply ring;
+  @apply ring-3 ring-blue-500/50;
 }

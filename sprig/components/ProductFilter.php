@@ -72,9 +72,9 @@ class ProductFilter extends Component
     public string $currentPushUrl = '';
 
     /**
-     * @var bool
+     * @var bool|string `'false'` from the request stays a string, which a `bool` type would turn into `true`.
      */
-    public bool $saveState = true;
+    public bool|string $saveState = true;
 
     /**
      * @var string|int

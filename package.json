@@ -24,19 +24,16 @@
   ],
   "postcss": {
     "plugins": [
-      "postcss-import",
-      "tailwindcss",
-      "postcss-nesting",
-      "autoprefixer"
+      "@tailwindcss/postcss"
     ]
   },
   "dependencies": {
-    "alpinejs": "^2.8.2",
-    "swiper": "^6.8.4",
-    "tailwindcss": "^2.2.19"
+    "@tailwindcss/postcss": "^4.3.5",
+    "alpinejs": "^3.17.6",
+    "swiper": "^14.5.0",
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
-    "autoprefixer": "^10.7.1",
     "css-loader": "^7.1.5",
     "css-minimizer-webpack-plugin": "^8.0.0",
     "cypress": "^16.5.0",
@@ -44,9 +41,7 @@
     "lighthouse": "^13.6.0",
     "mini-css-extract-plugin": "^2.10.2",
     "postcss": "^8.5.34",
-    "postcss-import": "^17.0.1",
     "postcss-loader": "^8.2.2",
-    "postcss-nesting": "^14.0.3",
     "style-loader": "^4.0.0",
     "webpack": "^5.113.0",
     "webpack-cli": "^7.3.1",
