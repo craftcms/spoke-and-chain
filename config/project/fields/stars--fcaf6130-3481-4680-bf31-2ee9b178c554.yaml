@@ -4,7 +4,94 @@ instructions: null
 name: Stars
 searchable: false
 settings:
-  maxStars: 5
+  customOptions: false
+  options:
+    -
+      __assoc__:
+        0:
+          - label
+          - '0 stars'
+        1:
+          - value
+          - '0'
+        2:
+          - icon
+          - circle-xmark
+        4:
+          - default
+          - false
+    -
+      __assoc__:
+        0:
+          - label
+          - '1 star'
+        1:
+          - value
+          - '1'
+        2:
+          - icon
+          - star
+        4:
+          - default
+          - false
+    -
+      __assoc__:
+        0:
+          - label
+          - '2 stars'
+        1:
+          - value
+          - '2'
+        2:
+          - icon
+          - star
+        4:
+          - default
+          - false
+    -
+      __assoc__:
+        0:
+          - label
+          - '3 stars'
+        1:
+          - value
+          - '3'
+        2:
+          - icon
+          - star
+        4:
+          - default
+          - false
+    -
+      __assoc__:
+        0:
+          - label
+          - '4 stars'
+        1:
+          - value
+          - '4'
+        2:
+          - icon
+          - star
+        4:
+          - default
+          - false
+    -
+      __assoc__:
+        0:
+          - label
+          - '5 stars'
+        1:
+          - value
+          - '5'
+        2:
+          - icon
+          - star
+        4:
+          - default
+          - false
+tip: null
 translationKeyFormat: null
 translationMethod: none
-type: redboer\starfield\fields\StarField
+type: craft\fields\RadioButtons
+warning: null

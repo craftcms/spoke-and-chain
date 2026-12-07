@@ -12,6 +12,8 @@ use craft\elements\Entry;
 use craft\events\ModelEvent;
 use craft\events\RegisterElementSourcesEvent;
 use craft\web\twig\variables\CraftVariable;
+use craft\web\View;
+use modules\assets\StarRatingAsset;
 use modules\services\Reviews;
 use yii\base\Event;
 
@@ -127,6 +129,15 @@ class Module extends \yii\base\Module
         );
 
         if (Craft::$app->getRequest()->isCpRequest) {
+            // Optional: style the reviews’ Stars radio buttons as a star rating (see StarRatingAsset)
+            Event::on(
+                View::class,
+                View::EVENT_BEFORE_RENDER_PAGE_TEMPLATE,
+                static function() {
+                    Craft::$app->getView()->registerAssetBundle(StarRatingAsset::class);
+                }
+            );
+
             // Add our custom “Checkout Pages” source for content editors
             $singleHandles = [
               'checkout',

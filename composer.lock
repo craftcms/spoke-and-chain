@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "6ecec63bbd9cfe132e3afde10aede522",
+    "content-hash": "a313b26182d0dfa2ccfa747363378524",
     "packages": [
         {
             "name": "aws/aws-crt-php",
@@ -5773,66 +5773,6 @@
             ],
             "time": "2024-04-16T18:46:09+00:00",
             "published-time": "2024-04-16T18:46:28+00:00"
-        },
-        {
-            "name": "oberon/starfield",
-            "version": "3.0.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/redboer/craft-starfield.git",
-                "reference": "34483fc1e0581db66455c6f80f1899ea9549be78"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/redboer/craft-starfield/zipball/34483fc1e0581db66455c6f80f1899ea9549be78",
-                "reference": "34483fc1e0581db66455c6f80f1899ea9549be78",
-                "shasum": ""
-            },
-            "require": {
-                "craftcms/cms": "^5.0.0",
-                "php": "^8.2"
-            },
-            "require-dev": {
-                "craftcms/phpstan": "dev-main",
-                "craftcms/rector": "dev-main"
-            },
-            "type": "craft-plugin",
-            "extra": {
-                "name": "Starfield",
-                "handle": "starfield",
-                "documentationUrl": "https://github.com/redboer/craft-starfield"
-            },
-            "autoload": {
-                "psr-4": {
-                    "redboer\\starfield\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Richard de Boer",
-                    "homepage": "https://github.com/redboer"
-                }
-            ],
-            "description": "This plugin adds a star rating field type to Craft CMS.",
-            "keywords": [
-                "cms",
-                "craftcms",
-                "html",
-                "star",
-                "stars",
-                "yii2"
-            ],
-            "support": {
-                "docs": "https://github.com/redboer/craft-starfield",
-                "issues": "https://github.com/redboer/craft-starfield/issues?state=open",
-                "source": "https://github.com/redboer/craft-starfield"
-            },
-            "time": "2025-10-05T20:38:15+00:00",
-            "published-time": "2025-10-24T20:20:05+00:00"
         },
         {
             "name": "opis/json-schema",

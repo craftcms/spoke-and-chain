@@ -1,4 +1,4 @@
-dateModified: 1796241735
+dateModified: 1796249964
 elementSources:
   craft\elements\Asset:
     -
@@ -351,10 +351,6 @@ plugins:
       truncateDescriptionTags: '1'
       truncateTitleTags: '1'
   sprig:
-    edition: standard
-    enabled: true
-    schemaVersion: 1.0.1
-  starfield:
     edition: standard
     enabled: true
     schemaVersion: 1.0.1
