@@ -8,7 +8,7 @@
 {% set order = craft.orders({
   isCompleted: true,
   shortNumber: slug,
-}).user(currentUser).one() %}
+}).customer(currentUser).one() %}
 
 {% set crumbs = [
   { label: "Account"|t('site'), url: url('account') },
