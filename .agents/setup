@@ -51,7 +51,7 @@ codename="$(. /etc/os-release && echo "$VERSION_CODENAME")"
 
 # --- System packages: PHP from packages.sury.org, MySQL from repo.mysql.com ---
 step "System packages"
-packages=(mysql-community-server-core mysql-community-client git-lfs jq unzip fonts-noto-core
+packages=(mysql-community-server-core mysql-community-client jq unzip fonts-noto-core
   # Cypress
   xvfb libgtk-3-0t64 libgbm1 libnss3 libxss1 libasound2t64 libxtst6 xauth)
 for ext in cli bcmath curl gd intl mbstring mysql soap xml zip; do
@@ -213,8 +213,6 @@ SQL
 done_step
 
 step "Database seed"
-git lfs install --local >/dev/null
-git lfs pull --include=seed.sql
 if [[ -z "$(mysql --defaults-file="$mysql_cnf" -N -e "SHOW TABLES FROM db LIKE 'info'")" ]]; then
   mysql --defaults-file="$mysql_cnf" db < seed.sql
 fi

@@ -123,7 +123,7 @@ If you can’t avoid programmatic concatenation, use Tailwind’s [safelist](htt
 
 ### Updating the seed
 
-The demo installs from `seed.sql` (stored with [Git LFS](https://git-lfs.com)). To change the content, content model, or Craft version that it ships with, start from a fresh import, make your changes, and write the database back to `seed.sql`:
+The demo installs from `seed.sql`. To change the content, content model, or Craft version that it ships with, start from a fresh import, make your changes, and write the database back to `seed.sql`:
 
 ```sh
 ddev import-db --file=seed.sql
