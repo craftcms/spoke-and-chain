@@ -131,7 +131,12 @@
             <h2 class="text-xl">Geometry</h2>
 
             {% if geometryReference %}
-              <img class="w-full mt-4" src="{{ geometryReference.getUrl() }}" alt="{{ '{product} geometry diagram'|t('site', { product: product.title }) }}"/>
+              {{ tag('img', {
+                class: 'w-full mt-4',
+                src: geometryReference.extension != 'svg' and craft.app.images.supportsWebP ? geometryReference.getUrl({ format: 'webp' }) : geometryReference.url,
+                alt: '{product} geometry diagram'|t('site', { product: product.title }),
+                loading: 'lazy',
+              }) }}
             {% endif %}
 
             <div class="overflow-x-auto block max-w-full">
