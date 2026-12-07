@@ -194,6 +194,40 @@ class SeedController extends Controller
         return ExitCode::OK;
     }
 
+    /**
+     * Removes demo data, revisions, trashed elements and pending jobs, then writes the database to seed.sql.
+     *
+     * @param string $path Where to write the backup, relative to the project root.
+     * @return int
+     */
+    public function actionExport(string $path = 'seed.sql'): int
+    {
+        $this->runAction('clean');
+
+        $this->stdout('Pruning revisions ... ' . PHP_EOL);
+        Craft::$app->runAction('utils/prune-revisions', ['maxRevisions' => 0]);
+
+        $this->stdout('Deleting trashed elements and expired data ... ');
+        $gc = Craft::$app->getGc();
+        $gc->deleteAllTrashed = true;
+        $gc->run(true);
+        $this->stdout('done' . PHP_EOL, Console::FG_GREEN);
+
+        // Jobs, deprecation warnings and cached data that the steps above leave behind.
+        $this->stdout('Emptying the queue, deprecation warnings, Freeform feed and data cache ... ');
+        foreach (['queue', 'deprecationerrors', 'freeform_feed_messages', 'cache'] as $table) {
+            Db::truncateTable("{{%$table}}");
+        }
+        $this->stdout('done' . PHP_EOL, Console::FG_GREEN);
+
+        $file = Craft::getAlias("@root/$path");
+        $this->stdout("Writing $file ... ");
+        Craft::$app->getDb()->backupTo($file);
+        $this->stdout('done' . PHP_EOL, Console::FG_GREEN);
+
+        return ExitCode::OK;
+    }
+
     private function _cleanup()
     {
         $this->stdout('Running queue ... ' . PHP_EOL);
