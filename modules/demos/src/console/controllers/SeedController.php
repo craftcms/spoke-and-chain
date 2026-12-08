@@ -170,13 +170,14 @@ class SeedController extends Controller
     }
 
     /**
-     * Seeds all data necessary for a working demo
+     * Replaces the demo data with a fresh set: orders, customers and reviews with recent dates
      *
      * @return int
      */
     public function actionIndex(): int
     {
         $this->stdout('Beginning seed ... ' . PHP_EOL . PHP_EOL);
+        $this->runAction('clean');
         $this->runAction('refresh-articles');
         $this->runAction('commerce-data');
         $this->_cleanup();
@@ -195,14 +196,15 @@ class SeedController extends Controller
     }
 
     /**
-     * Removes demo data, revisions, trashed elements and pending jobs, then writes the database to seed.sql.
+     * Replaces the demo data with a fresh set, removes revisions, trashed elements and pending jobs, then writes the
+     * database to seed.sql.
      *
      * @param string $path Where to write the backup, relative to the project root.
      * @return int
      */
     public function actionExport(string $path = 'seed.sql'): int
     {
-        $this->runAction('clean');
+        $this->runAction('index');
 
         $this->stdout('Pruning revisions ... ' . PHP_EOL);
         Craft::$app->runAction('utils/prune-revisions', ['maxRevisions' => 0]);

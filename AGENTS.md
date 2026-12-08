@@ -6,7 +6,7 @@
 
 ## Seed
 
-`seed.sql` is the database the demo installs from, with Craft's `cache` and `phpsessions` tables, which `config/app.php` and `config/app.web.php` use because the demo infrastructure can't rely on files. To change it, restore it, make the change, and run `php craft demos/seed/export`, which removes demo data, revisions, trashed elements and pending jobs before writing `seed.sql`. The seed has no orders, customers, or reviews, because `demos/seed` adds them. Don't create the local admin or run the tests first, or they end up in the dump.
+`seed.sql` is the database the demo installs from, with Craft's `cache` and `phpsessions` tables, which `config/app.php` and `config/app.web.php` use because the demo infrastructure can't rely on files. To change it, restore it, make the change, and run `php craft demos/seed/export`, which runs `demos/seed` for a fresh set of orders, customers and reviews, and removes revisions, trashed elements and pending jobs before writing `seed.sql`. Don't create the local admin or run the tests first, or they end up in the dump.
 
 ## Tests
 

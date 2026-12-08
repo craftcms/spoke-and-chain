@@ -63,11 +63,11 @@ If you’d like to get Spoke & Chain running in a local environment, we recommen
    ```sh
    curl -L https://github.com/craftcms/spoke-and-chain/raw/stable/seed.sql -o seed.sql && ddev import-db --src seed.sql
    ```
-7. Optionally seed demo data:
+7. Optionally replace the demo data with a fresh set:
    ```sh
    ddev craft demos/seed
    ```
-   > The initial database has no orders, customers, or reviews. The seeder adds them, with random dates and content.
+   > The initial database has orders, customers, and reviews from when it was written. The seeder replaces them with new ones, with random content and recent dates.
 8. Add a Craft account for yourself by following the prompts:
    ```sh
    ddev craft users/create --admin
@@ -130,7 +130,7 @@ ddev craft up
 ddev craft demos/seed/export
 ```
 
-`demos/seed/export` removes the orders, customers, reviews, and form submissions that `demos/seed` adds, along with revisions, trashed elements, pending jobs, and cached data, then writes `seed.sql`.
+`demos/seed/export` runs `demos/seed`, which replaces the orders, customers, and reviews with a fresh set and removes form submissions. It then removes revisions, trashed elements, pending jobs, and cached data, and writes `seed.sql`.
 
 Commit `seed.sql` with the project config it matches.
 
