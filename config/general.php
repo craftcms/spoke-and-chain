@@ -36,6 +36,9 @@ return [
         'omitScriptNameInUrls' => true,
         'postLoginRedirect' => 'account',
         'useEmailAsUsername' => true,
+        // Skip Craft's file lock check, which reads the database cache: restoring seed.sql into an
+        // empty database fails because the cache table doesn't exist yet.
+        'useFileLocks' => true,
     ],
 
     'dev' => [
