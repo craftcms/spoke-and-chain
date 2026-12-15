@@ -22,7 +22,7 @@
     "bref/bref": "^3",
     "craftcms/aws-s3": "^2",
     "craftcms/ckeditor": "^5",
-    "craftcms/cms": "^5.12",
+    "craftcms/cms": "^5.12.6",
     "craftcms/commerce": "^5",
     "craftcms/store-hours": "^4",
     "fakerphp/faker": "^1",
@@ -55,6 +55,14 @@
     },
     "platform": {
       "php": "8.5"
+    },
+    "audit": {
+      "ignore": {
+        "PKSA-2q83-1815-s24b": {
+          "apply": "block",
+          "reason": "Commerce needs iio/libmergepdf 4, which requires tecnickcom/tcpdf 6. The fix is only in tcpdf 7."
+        }
+      }
     }
   },
   "scripts": {
