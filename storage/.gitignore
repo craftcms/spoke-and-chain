@@ -1,5 +1,4 @@
-backups/*
-!backups/seed.sql
+backups
 composer-backups
 config-backups
 logs

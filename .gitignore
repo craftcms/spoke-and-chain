@@ -7,9 +7,9 @@
 !seed.sql
 /web/cpresources
 
+# The transforms the pages use are committed with `git add -f`; others are generated on demand
+/web/assets/volumes/**/_*/
+
 # Cypress
 /cypress/screenshots
 /cypress/videos
-
-# Amp orbs
-/.amp/portals/

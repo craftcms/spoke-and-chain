@@ -59,7 +59,7 @@
   },
   "scripts": {
     "post-create-project-cmd": [
-      "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
+      "@php -r \"file_exists('.env') || copy('.env.example.dev', '.env');\"",
       "@php craft db/restore seed.sql > /dev/null 2>&1",
       "@php craft demos/seed > /dev/null 2>&1"
     ],
