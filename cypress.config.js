@@ -4,7 +4,7 @@ const {defineConfig} = require('cypress');
 // CYPRESS_BASE_URL or CYPRESS_CP_PASSWORD, and expose values with --expose.
 module.exports = defineConfig({
   e2e: {
-    baseUrl: 'https://spokeandchain.ddev.site/',
+    baseUrl: 'https://spoke-and-chain.ddev.site/',
     scrollBehavior: 'nearest',
     video: false,
     setupNodeEvents(on) {
